@@ -4,6 +4,7 @@ import java.util.Scanner;
 
 public class CustomerUI {
     static Scanner scanner = new Scanner(System.in);
+    static Order order = new Order();
 
     public static void main(String[] args) {
         displayHomeScreen();
@@ -99,6 +100,7 @@ public class CustomerUI {
         System.out.println("--" + size.name());
 
         Drink drink = new Drink(flavor, size);
+        order.addDrink(drink);
 
         System.out.println(drink.getName() + "-$" + drink.getPrice() + " added to cart");
     }
