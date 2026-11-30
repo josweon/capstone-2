@@ -8,7 +8,7 @@ class DrinkTest {
 
     @org.junit.jupiter.api.Test
     void test_getSize() {
-        Drink testDrink = new Drink (Size.LARGE);
+        Drink testDrink = new Drink (DrinkFlavor.COKE, Size.LARGE);
 
         String actual = testDrink.getSize();
         String expected = "Large";
@@ -19,7 +19,7 @@ class DrinkTest {
 
     @Test
     void test_getName() {
-        Drink testDrinkDetails = new Drink(Size.LARGE);
+        Drink testDrinkDetails = new Drink(DrinkFlavor.SPRITE, Size.LARGE);
 
         String actual = testDrinkDetails.getName();
         String expected = "Sprite (Large)";
@@ -29,9 +29,9 @@ class DrinkTest {
 
     @Test
     void test_getPrice() {
-        Drink testSmallPrice = new Drink (Size.SMALL);
-        Drink testMediumPrice = new Drink (Size.MEDIUM);
-        Drink testLargePrice = new Drink (Size.LARGE);
+        Drink testSmallPrice = new Drink (DrinkFlavor.COKE, Size.SMALL);
+        Drink testMediumPrice = new Drink (DrinkFlavor.COKE, Size.MEDIUM);
+        Drink testLargePrice = new Drink (DrinkFlavor.COKE, Size.LARGE);
 
         Double expectedSmall = 2.00;
         Double expectedMedium = 2.50;

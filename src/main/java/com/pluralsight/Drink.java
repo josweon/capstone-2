@@ -4,13 +4,18 @@ public class Drink implements MenuItem{
     private Size size;
     private DrinkFlavor flavor;
 
-    public Drink(Size size) {
-        this.flavor = DrinkFlavor.SPRITE; // Temporary Default
+    public Drink(DrinkFlavor flavor, Size size) {
+        this.flavor = flavor;
         this.size = size;
     }
 
     public String getFlavor() {
-        return this.flavor.name();
+        String flavorName = switch (this.flavor) {
+            case COKE -> "Coke";
+            case SPRITE -> "Sprite";
+            case GINGER_ALE -> "Ginger Ale";
+        };
+        return flavorName;
     }
 
     public String getSize() {
