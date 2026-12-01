@@ -3,10 +3,10 @@ package com.pluralsight;
 import java.util.ArrayList;
 
 public class Order {
-    private ArrayList<MenuItem> orderedItems;
+    // @todo: Ask Dave about this pattern
+    private ArrayList<MenuItem> orderedItems = new ArrayList<>();
 
     public Order() {
-        this.orderedItems = new ArrayList<>();
     }
 
     public ArrayList<MenuItem> getOrderedItems() {
