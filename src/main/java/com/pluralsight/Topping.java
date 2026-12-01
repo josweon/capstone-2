@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-public abstract class Topping implements MenuItem{
+public abstract class Topping {
     private String name;
     private boolean extra;
 
@@ -16,4 +16,8 @@ public abstract class Topping implements MenuItem{
     public void isExtra() {
         this.extra = true;
     }
+
+    public abstract String getName();
+
+    public abstract double getPrice();
 }

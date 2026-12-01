@@ -4,12 +4,13 @@ import java.util.ArrayList;
 
 public class Order {
     // @todo: Ask Dave about this pattern
-    private ArrayList<MenuItem> orderedItems = new ArrayList<>();
+    private ArrayList<Consumable> orderedItems;
 
     public Order() {
+        this.orderedItems = new ArrayList<>();
     }
 
-    public ArrayList<MenuItem> getOrderedItems() {
+    public ArrayList<Consumable> getOrderedItems() {
         return orderedItems;
     }
 

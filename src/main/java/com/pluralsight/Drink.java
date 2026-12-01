@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-public class Drink implements MenuItem{
+public class Drink implements Consumable {
     private Size size;
     private DrinkFlavor flavor;
 

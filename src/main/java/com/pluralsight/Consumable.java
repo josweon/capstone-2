@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-public interface MenuItem {
+public interface Consumable {
     String getName();
     Double getPrice();
 }
