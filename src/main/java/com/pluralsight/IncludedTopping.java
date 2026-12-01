@@ -14,7 +14,7 @@ public abstract class IncludedTopping<T extends Enum<T>> implements Consumable {
     }
 
     @Override
-    public Double getPrice() {
+    public double getPrice() {
         return 0.0;
     }
 }

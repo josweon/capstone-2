@@ -34,8 +34,8 @@ public class Drink implements Consumable {
     }
 
     @Override
-    public Double getPrice() {
-        Double price = switch (this.size) {
+    public double getPrice() {
+        double price = switch (this.size) {
             case SMALL -> 2.00;
             case MEDIUM -> 2.50;
             case LARGE -> 3.00;
