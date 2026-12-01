@@ -4,11 +4,11 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class IncludedToppingTest {
+class RegularTypeTest {
 
     @Test
     void testToString() {
-        IncludedTopping test_reg = IncludedTopping.ANCHOVIES;
+        RegularType test_reg = RegularType.ANCHOVIES;
 
         String expected = "Anchovies";
         String actual = test_reg.toString();

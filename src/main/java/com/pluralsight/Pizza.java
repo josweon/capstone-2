@@ -3,7 +3,7 @@ package com.pluralsight;
 import java.util.ArrayList;
 
 public class Pizza implements Consumable {
-    private ArrayList<Topping> toppings;
+    private ArrayList<IncludedTopping> includedToppings;
     private boolean isStuffCrust;
     private Crust crustType;
     private Size pieSize;
@@ -12,17 +12,17 @@ public class Pizza implements Consumable {
         this.isStuffCrust = isStuffCrust;
         this.crustType = crustType;
         this.pieSize = pieSize;
-        this.toppings = new ArrayList<>();
+        this.includedToppings = new ArrayList<>();
     }
 
-    public void addTopping(Topping topping) {
-        toppings.add(topping);
+    public void addTopping(IncludedTopping includedTopping) {
+        includedToppings.add(includedTopping);
     }
 
     public double getToppingsPrice() {
         //double totalPrice = toppings.stream().mapToDouble(Topping::getPrice).sum();
         double totalPrice = 0;
-        for (Topping t : this.toppings) {
+        for (IncludedTopping t : this.includedToppings) {
             totalPrice += t.getPrice();
         }
         return totalPrice;
@@ -33,7 +33,7 @@ public class Pizza implements Consumable {
     }
 
     @Override
-    public String getName() {
+    public String getDescription() {
         return "";
     }
 

@@ -1,26 +1,20 @@
 package com.pluralsight;
 
-public enum IncludedTopping {
-    ONIONS("Onions"),
-    MUSHROOMS("Mushrooms"),
-    BELL_PEPPERS("Bell Peppers"),
-    OLIVES("Olives"),
-    TOMATOES("Tomatoes"),
-    SPINACH("Spinach"),
-    BASIL("Basil"),
-    PINEAPPLE("Pineapple"),
-    ANCHOVIES("Anchovies"),
-    RED_PEPPER("Red Pepper"),
-    PARMESAN("Parmesan");
+public abstract class IncludedTopping<T extends Enum<T>> implements Consumable {
+    private final T regularType;
 
-    private final String label;
-
-    IncludedTopping(String label) {
-        this.label = label;
+    IncludedTopping(T regularType) {
+        this.regularType = regularType;
     }
 
     @Override
-    public String toString(){
-        return label;
+    public String getDescription() {
+        String description = this.regularType.toString();
+        return description;
+    }
+
+    @Override
+    public Double getPrice() {
+        return 0.0;
     }
 }

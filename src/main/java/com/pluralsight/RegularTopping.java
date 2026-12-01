@@ -1,9 +1,8 @@
 package com.pluralsight;
 
-public abstract class RegularTopping <T extends Enum<T>> {
-    private T regularType;
+public class RegularTopping extends IncludedTopping<RegularType> {
 
-    RegularTopping(T regularType) {
-        this.regularType = regularType;
+    RegularTopping(RegularType regularType) {
+        super(regularType);
     }
 }
