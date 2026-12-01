@@ -6,5 +6,4 @@ public abstract class RegularTopping <T extends Enum<T>> {
     RegularTopping(T regularType) {
         this.regularType = regularType;
     }
-
 }
