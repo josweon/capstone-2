@@ -4,14 +4,14 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class SauceTest {
+class SauceTypeTest {
 
     @Test
     void testToString() {
-        Sauce testSauce = Sauce.ALFREDO;
+        SauceType testSauceType = SauceType.ALFREDO;
 
         String expected = "Alfredo";
-        String actual = testSauce.toString();
+        String actual = testSauceType.toString();
 
         assertEquals(expected, actual);
     }
