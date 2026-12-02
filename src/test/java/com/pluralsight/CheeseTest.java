@@ -20,7 +20,7 @@ class CheeseTest {
     void test_getPriceExtra() {
         Cheese test_Cheese = new Cheese(CheeseType.MOZZARELLA, true, Size.SMALL);
 
-        double expected = 0.30;
+        double expected = 1.05;
         double actual = test_Cheese.getPrice();
 
         assertEquals(expected, actual);

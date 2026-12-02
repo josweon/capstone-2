@@ -17,19 +17,19 @@ public class Cheese extends PremiumTopping<CheeseType>{
         double price = 0;
 
         switch (getSize()) {
-            //@todo: Ask Dave about using the ternary for pricing
             case SMALL -> {
-                if (isExtra()) {
-                    price += EXTRA_PRICE;
-                } else {
-                    price += SMALL_PRICE;
-                }
-              //price = (isExtra()) ? EXTRA_PRICE : SMALL_PRICE;
+                price += SMALL_PRICE;
+                if (isExtra()) price += EXTRA_PRICE;
             }
-            case MEDIUM -> price = (isExtra()) ? EXTRA_PRICE * 2 : MEDIUM_PRICE;
-            case LARGE -> price = (isExtra()) ? EXTRA_PRICE * 3 : LARGE_PRICE;
+            case MEDIUM -> {
+                price = MEDIUM_PRICE;
+                if(isExtra()) price += EXTRA_PRICE * 2;
+            }
+            case LARGE -> {
+                price = LARGE_PRICE;
+                if (isExtra()) price += EXTRA_PRICE * 3;
+            }
         }
-
         return price;
     }
 }
