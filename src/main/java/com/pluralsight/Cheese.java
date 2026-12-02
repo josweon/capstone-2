@@ -17,6 +17,7 @@ public class Cheese extends PremiumTopping<CheeseType>{
         double price = 0;
 
         switch (getSize()) {
+            //@todo: Ask Dave about using the ternary for pricing
             case SMALL -> {
                 if (isExtra()) {
                     price += EXTRA_PRICE;
