@@ -106,6 +106,25 @@ public class CustomerUI {
     }
 
     public static void addPizzaMenu() {
+        String menu = """
+                ####---------------------------------------------------------------------------------------------------###
+                ----     crust.    |    pie size.   |   sauces.  |    regular toppings.    |       premium toppings.     |
+                |P | ------------- | -------------- | ---------- | ----------------------- | --------------------------- |
+                |I |  Thin         |  8"  - $8.50   |  Marinara  |  Onions * Mushrooms     |    cheese     |    meats    |
+                |Z |  Regular      |  12" - $12     |  Alfredo   |  Bell Peppers * Olives  | ------------- | ----------- |
+                |Z |  Thick        |  16" - $16.50  |  Pesto     |  Tomatoes * Spinach     |  Mozzarella   |  Pepperoni  |
+                |A |  Cauliflower  |                |  BBQ       |  Basil * Pineapple      |  Parmesan     |  Sausage    |
+                ----               |                |  Buffalo   |  Anchovies              |  Ricotta      |  Ham        |
+                |                  |                |  Olive Oil |                         |  Goat Cheese  |  Bacon      |
+                |                  |                |            |        --sides--        |  Feta         |  Chicken    |
+                |                  |                |            |  Red Pepper * Parmesan  |               |  Meatball   |
+                |--------------------------------------------------------------------------------------------------------|
+                |      -All regular toppings are *FREE*                       cheese.                  meats.            |
+                |                                             PIE SIZE: [8"]   [12"]  [16"]     [8"]   [12"]  [16"]      |                                                  $0.75 $1.50 $2.25
+                |      -Prices PER premium topping ->         PRICE:    $0.75  $1.50  $2.25      $1     $2     $3        |
+                |                                             EXTRA:    $0.30  $0.60  $0.90     $0.50   $1    $1.50      |
+                ###----------------------------------------------------------------------------------------------------###""";
+        System.out.println(menu);
 
     }
 

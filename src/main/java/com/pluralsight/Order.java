@@ -3,7 +3,7 @@ package com.pluralsight;
 import java.util.ArrayList;
 
 public class Order {
-    // @todo: Ask Dave about this pattern
+    // @done: Ask Dave about this pattern
     private final ArrayList<Consumable> orderedItems = new ArrayList<>();
     private final StringBuilder stringBuilder = new StringBuilder();
 

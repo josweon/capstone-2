@@ -1,8 +1,8 @@
 package com.pluralsight;
 
 public class Drink implements Consumable {
-    private Size size;
-    private DrinkFlavor flavor;
+    private final Size size;
+    private final DrinkFlavor flavor;
 
     public Drink(DrinkFlavor flavor, Size size) {
         this.flavor = flavor;
