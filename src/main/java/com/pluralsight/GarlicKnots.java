@@ -3,9 +3,8 @@ package com.pluralsight;
 public class GarlicKnots implements Consumable {
     private static final double PRICE = 1.50;
 
-
     @Override
-    public String getDescription() {
+    public String getName() {
         return "Garlic Knots";
     }
 

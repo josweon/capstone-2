@@ -10,19 +10,23 @@ class PizzaTest {
     void getDescription() {
         Size pieSize = Size.MEDIUM;
         Sauce testSauce = new Sauce(SauceType.BBQ);
-        Cheese testCheese = new Cheese(CheeseType.RICOTTA, false, pieSize);
+        Cheese testCheese = new Cheese(CheeseType.RICOTTA, true, pieSize);
+        RegularTopping testTopping = new RegularTopping(RegularType.OLIVES);
 
-        Pizza testPizza = new Pizza(CrustType.THICK, pieSize, false);
+        Pizza testPizza = new Pizza(CrustType.THICK, pieSize, true);
 
         testPizza.addIncludedToppings(testSauce);
+        testPizza.addIncludedToppings(testTopping);
         testPizza.addPremiumToppings(testCheese);
 
         String expected = """
-                Thick crust pizza (12")
-                Sauce: BBQ
-                Cheese: Ricotta""";
+                1  Thick Crust Pizza (12")  $14.10
+                   Stuffed crust
+                   BBQ sauce
+                   Olives
+                   EXTRA Ricotta cheese""";
 
-        String actual = testPizza.getDescription();
+        String actual = testPizza.getDetails();
 
         assertEquals(expected, actual);
 

@@ -1,11 +1,11 @@
 package com.pluralsight;
 
 public enum CheeseType {
-    MOZZARELLA("Mozzarella"),
-    PARMESAN("Parmesan"),
-    RICOTTA("Ricotta"),
+    MOZZARELLA("Mozzarella cheese"),
+    PARMESAN("Parmesan cheese"),
+    RICOTTA("Ricotta cheese"),
     GOAT_CHEESE("Goat Cheese"),
-    FETA("Feta");
+    FETA("Feta cheese");
 
     private final String label;
 

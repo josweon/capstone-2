@@ -1,12 +1,12 @@
 package com.pluralsight;
 
 public enum SauceType {
-    MARINARA("Marinara"),
-    ALFREDO("Alfredo"),
-    PESTO("Pesto"),
-    BBQ("BBQ"),
-    BUFFALO("Buffalo"),
-    OLIVE_OIL("Olive Oil");
+    MARINARA("Marinara sauce"),
+    ALFREDO("Alfredo sauce"),
+    PESTO("Pesto sauce"),
+    BBQ("BBQ sauce"),
+    BUFFALO("Buffalo sauce"),
+    OLIVE_OIL("Olive oil");
 
     private final String label;
 

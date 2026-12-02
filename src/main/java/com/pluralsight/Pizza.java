@@ -12,7 +12,6 @@ public class Pizza implements Consumable {
     private boolean isStuffCrust;
     private CrustType crust;
     private Size size;
-    private StringBuilder stringBuilder = new StringBuilder();
 
     public Pizza(CrustType crust, Size size, boolean isStuffCrust) {
         this.isStuffCrust = isStuffCrust;
@@ -45,41 +44,54 @@ public class Pizza implements Consumable {
     }
 
 
-    //@todo: Overload method for different pizza types
     @Override
-    public String getDescription() {
-        String description = String.format("%s crust pizza (%s)", this.crust.toString(), this.size.getPieSize());
+    public String getName() {
+        String finalReceipt = """
+                 ###--------JOE'S PIZZA-------###
+                            ORDER # 0042
+                 --------------------------------
+                1  Thick Crust Pizza (12")  $13.50
+                   BBQ sauce
+                   Onions
+                   Ricotta cheese
+                
+                1  Sprite (Large)            $3.00
+                 ---------------------------------
+                TOTAL                       $16.50
+                """;
+        String pieDetails = String.format("%s Crust Pizza (%s)",
+                this.crust.toString(),
+                this.size.getPieSize());
 
-        stringBuilder.append(description);
+        return pieDetails;
+    }
 
-        //@todo: consider just adding sauce as a field like flavor
-        long sauceCount = this.includedToppings.stream().filter(s -> s instanceof Sauce).count();
+    @Override
+    public String getDetails(){
+        StringBuilder stringBuilder = new StringBuilder();
 
-        if (sauceCount == 1) {
-            stringBuilder.append("\nSauce: ");
+        if (isStuffCrust) {
+            stringBuilder.append("Stuffed crust\n");
         }
 
         for (IncludedTopping<?> s : this.includedToppings) {
-            if (s instanceof Sauce) {
-                //String sauce = String.format("\t%s%n", s.getDescription());
-                stringBuilder.append(s.getDescription());
-            }
+            stringBuilder.append(s.getName()).append("\n");
         }
 
-        stringBuilder.append("\nCheese: ");
-        for (PremiumTopping<?> c : this.premiumToppings) {
-            if (c instanceof Cheese) {
-                stringBuilder.append(c.getDescription());
+        for (PremiumTopping<?> p : this.premiumToppings) {
+            if (p.isExtra()) {
+                stringBuilder.append("EXTRA ");
             }
+            stringBuilder.append(p.getName()).append("\n");
         }
 
-        return stringBuilder.toString();
+        return stringBuilder.toString().stripTrailing();
     }
 
-    public double getPiePrice(){
+    public double getPiePrice() {
         double price = 0;
 
-        price = switch(this.size) {
+        price = switch (this.size) {
             case SMALL -> SMALL_PIE_PRICE;
             case MEDIUM -> MEDIUM_PIE_PRICE;
             case LARGE -> LARGE_PIE_PRICE;

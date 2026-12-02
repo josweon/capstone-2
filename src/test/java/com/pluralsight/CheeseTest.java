@@ -31,7 +31,7 @@ class CheeseTest {
         Cheese test_Cheese_Des = new Cheese(CheeseType.RICOTTA, true, Size.SMALL);
 
         String expected = "Ricotta";
-        String actual = test_Cheese_Des.getDescription();
+        String actual = test_Cheese_Des.getName();
 
         assertEquals(expected, actual);
     }

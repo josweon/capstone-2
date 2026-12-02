@@ -28,7 +28,7 @@ public class Drink implements Consumable {
     }
 
     @Override
-    public String getDescription() {
+    public String getName() {
         String drinkDetails = String.format("%s (%s)", getFlavor(), getSize());
         return drinkDetails;
     }

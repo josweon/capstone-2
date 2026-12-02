@@ -1,6 +1,10 @@
 package com.pluralsight;
 
 public interface Consumable {
-    String getDescription();
+    String getName();
+
+    default String getDetails(){
+        return "";
+    }
     double getPrice();
 }

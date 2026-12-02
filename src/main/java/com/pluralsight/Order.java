@@ -27,7 +27,7 @@ public class Order {
 
     public String checkout() {
         for (Consumable c : this.orderedItems) {
-            stringBuilder.append(c.getDescription());
+            stringBuilder.append(c.getName());
             stringBuilder.append("\n");
         }
 
