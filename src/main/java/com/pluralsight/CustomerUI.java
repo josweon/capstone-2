@@ -1,6 +1,5 @@
 package com.pluralsight;
 
-import java.sql.SQLOutput;
 import java.util.Scanner;
 
 public class CustomerUI {
@@ -257,6 +256,7 @@ public class CustomerUI {
 
         System.out.println("Order correct?(y/n)");
         String confirm = promptText();
+        order.addItem(pizza);
 
         if (confirm.contains("y")) {
             System.out.printf("Total: $%.2f%n", pizza.getPrice());
@@ -280,13 +280,20 @@ public class CustomerUI {
 //                System.out.println("Option doesn't exist");
 //            }
         }
-
-
-
     }
 
     public static void displayCheckoutScreen() {
+        System.out.println("==* C H E C K O U T*==");
+        String orderDetails = order.checkout();
 
+        System.out.println(orderDetails);
+        System.out.print("checkout?(y/n): ");
+        String checkout = promptText();
+
+        if (checkout.contains("y")) {
+            TransactionFileManager.saveOrderToReceipt(orderDetails);
+            System.out.println("success");
+        }
     }
 
     public static String promptText() {
