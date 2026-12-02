@@ -4,29 +4,40 @@ import java.util.ArrayList;
 
 public class Order {
     // @todo: Ask Dave about this pattern
-    private ArrayList<Consumable> orderedItems = new ArrayList<>();
+    private final ArrayList<Consumable> orderedItems = new ArrayList<>();
+    private final StringBuilder stringBuilder = new StringBuilder();
 
     public ArrayList<Consumable> getOrderedItems() {
         return orderedItems;
     }
 
-    public void addPizza() {
-
+    public void addItem(Consumable item) {
+        this.orderedItems.add(item);
     }
 
-    public void addGarlicKnots() {
+    public double getOrderTotal() {
+        double price = 0;
 
-    }
+        for (Consumable c : this.orderedItems) {
+            price += c.getPrice();
+        }
 
-    public void addDrink(Drink drink) {
-        this.orderedItems.add(drink);
+        return price;
     }
 
     public String checkout() {
-      return "";
+        for (Consumable c : this.orderedItems) {
+            stringBuilder.append(c.getDescription());
+            stringBuilder.append("\n");
+        }
+
+        String total = String.format("Total: $%.2f", getOrderTotal());
+        stringBuilder.append(total);
+
+      return stringBuilder.toString();
     }
 
     public void cancelOrder() {
-
+        this.orderedItems.clear();
     }
 }

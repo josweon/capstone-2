@@ -100,7 +100,7 @@ public class CustomerUI {
         System.out.println("--" + size.name());
 
         Drink drink = new Drink(flavor, size);
-        order.addDrink(drink);
+        order.addItem(drink);
 
         System.out.println(drink.getDescription() + "-$" + drink.getPrice() + " added to cart");
     }
