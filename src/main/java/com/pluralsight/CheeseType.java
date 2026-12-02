@@ -7,7 +7,7 @@ public enum CheeseType {
     GOAT_CHEESE("Goat Cheese"),
     FETA("Feta");
 
-    private String label;
+    private final String label;
 
     CheeseType(String label){
         this.label = label;
