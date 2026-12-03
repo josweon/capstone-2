@@ -5,9 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class Order {
-    // @done: Ask Dave about this pattern
     private final ArrayList<Consumable> orderedItems = new ArrayList<>();
-    private final LocalDateTime now = LocalDateTime.now();
 
     public ArrayList<Consumable> getOrderedItems() {
         return orderedItems;
@@ -27,13 +25,9 @@ public class Order {
         return price;
     }
 
-    public LocalDateTime getNow() {
-        return this.now;
-    }
-
-    public String checkout() {
+    public String checkout(LocalDateTime orderTime) {
         DateTimeFormatter orderNumberFormat = DateTimeFormatter.ofPattern("mmss");
-        String formattedDate = this.now.format(orderNumberFormat);
+        String formattedDate = orderTime.format(orderNumberFormat);
 
         StringBuilder finalDetails = new StringBuilder();
         finalDetails.append(" ###--------- JOE'S PIZZA ---------###\n");

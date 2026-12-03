@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.time.LocalDateTime;
 import java.util.Scanner;
 
 public class CustomerUI {
@@ -251,14 +252,15 @@ public class CustomerUI {
     public static void displayCheckoutScreen() {
         System.out.println("==* C H E C K O U T*==");
         System.out.println("\n");
-        String orderDetails = ORDER.checkout();
+        LocalDateTime orderTime = LocalDateTime.now();
+        String orderDetails = ORDER.checkout(orderTime);
 
         System.out.println(orderDetails);
         System.out.print("checkout?(y/n): ");
         String checkout = promptText();
 
         if (checkout.contains("y")) {
-            TransactionFileManager.saveOrderToReceipt(ORDER.getNow(), orderDetails);
+            TransactionFileManager.saveOrderToReceipt(orderTime, orderDetails);
             System.out.println("success");
         }
     }
