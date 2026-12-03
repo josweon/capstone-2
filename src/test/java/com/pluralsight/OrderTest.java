@@ -23,7 +23,7 @@ class OrderTest {
 
     @Test
     void test_getOrderedItems() {
-        GarlicKnots testKnot = new GarlicKnots();
+        GarlicKnot testKnot = new GarlicKnot();
         Drink testDrink = new Drink(DrinkFlavor.GINGER_ALE, Size.SMALL);
 
         Order testOrder = new Order();
@@ -50,7 +50,7 @@ class OrderTest {
         testPizza.addIncludedToppings(testSauce);
         testPizza.addPremiumToppings(testCheese);
 
-        GarlicKnots testKnot = new GarlicKnots();
+        GarlicKnot testKnot = new GarlicKnot();
         Drink testDrink = new Drink(DrinkFlavor.GINGER_ALE, Size.SMALL);
 
         Order testCartTotal = new Order();
@@ -76,7 +76,7 @@ class OrderTest {
         testPizza.addIncludedToppings(testSauce);
         testPizza.addPremiumToppings(testCheese);
 
-        GarlicKnots testKnot = new GarlicKnots();
+        GarlicKnot testKnot = new GarlicKnot();
         Drink testDrink = new Drink(DrinkFlavor.GINGER_ALE, Size.SMALL);
 
         Order testOrderDescription = new Order();
@@ -99,7 +99,7 @@ class OrderTest {
 
     @Test
     void cancelOrder() {
-        GarlicKnots testKnot = new GarlicKnots();
+        GarlicKnot testKnot = new GarlicKnot();
         Drink testDrink = new Drink(DrinkFlavor.GINGER_ALE, Size.SMALL);
 
         Order testOrder = new Order();

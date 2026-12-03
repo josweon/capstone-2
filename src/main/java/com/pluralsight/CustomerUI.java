@@ -3,8 +3,10 @@ package com.pluralsight;
 import java.util.Scanner;
 
 public class CustomerUI {
-    static Scanner scanner = new Scanner(System.in);
-    static Order order = new Order();
+    private static final String ORANGE = "\u001B[38;5;208m";
+    private static final String RESET = "\u001B[0m";
+    private static final Order ORDER = new Order();
+    private static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         displayHomeScreen();
@@ -63,7 +65,7 @@ public class CustomerUI {
     }
 
     public static void addGarlicKnotsMenu() {
-        order.addItem(new GarlicKnots());
+        ORDER.addItem(new GarlicKnot());
     }
 
     public static void addDrinkMenu() {
@@ -101,7 +103,7 @@ public class CustomerUI {
         System.out.println("--" + size.name());
 
         Drink drink = new Drink(flavor, size);
-        order.addItem(drink);
+        ORDER.addItem(drink);
 
         System.out.println(drink.getDescription() + "-$" + drink.getPrice() + " added to cart");
     }
@@ -127,6 +129,15 @@ public class CustomerUI {
                 |      -Prices PER premium topping ->         PRICE:    $0.75  $1.50  $2.25      $1     $2     $3        |
                 |                                             EXTRA:    $0.30  $0.60  $0.90     $0.50   $1    $1.50      |
                 ###----------------------------------------------------------------------------------------------------###""";
+
+        String[] keywordsToColor = {"crust.", "pie size.",
+                "sauces.", "regular toppings.",
+                "premium toppings.", "cheese.",
+                "meats.", "*FREE*", "PER", "P ", "I ", "Z ", "Z ", "A "};
+
+        for (String keyword : keywordsToColor) {
+            menu = menu.replace(keyword, ORANGE + keyword + RESET);
+        }
 
         System.out.println(menu);
 
@@ -230,43 +241,24 @@ public class CustomerUI {
 
         System.out.println("Order correct?(y/n)");
         String confirm = promptText();
-        order.addItem(pizza);
+        ORDER.addItem(pizza);
 
         if (confirm.contains("y")) {
             System.out.printf("Total: $%.2f%n", pizza.getPrice());
-
-            //FOR MEATS
-//        String chooseCheese = """
-//                CHOOSE cheese.(1) Mozzarella  (2) Parmesan  (3) Ricotta
-//                              (4) Goat Cheese (5) Feta""";
-//        System.out.println(chooseCheese);
-
-//        String meatInput = promptText();
-//
-//        switch (cheeseInput) {
-//            case "1" -> cheese = CheeseType.MOZZARELLA;
-//            case "2" -> cheese = CheeseType.PARMESAN;
-//            case "3" -> cheese = CheeseType.RICOTTA;
-//            case "4" -> cheese = CheeseType.GOAT_CHEESE;
-//            case "5" -> cheese = CheeseType.FETA;
-//            default -> {
-//                cheese = null;
-//                System.out.println("Option doesn't exist");
-//            }
         }
     }
 
     public static void displayCheckoutScreen() {
         System.out.println("==* C H E C K O U T*==");
         System.out.println("\n");
-        String orderDetails = order.checkout();
+        String orderDetails = ORDER.checkout();
 
         System.out.println(orderDetails);
         System.out.print("checkout?(y/n): ");
         String checkout = promptText();
 
         if (checkout.contains("y")) {
-            TransactionFileManager.saveOrderToReceipt(order.getNow(), orderDetails);
+            TransactionFileManager.saveOrderToReceipt(ORDER.getNow(), orderDetails);
             System.out.println("success");
         }
     }
