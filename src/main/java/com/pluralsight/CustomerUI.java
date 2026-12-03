@@ -7,7 +7,7 @@ public class CustomerUI {
     private static final String ORANGE = "\u001B[38;5;208m";
     private static final String RESET = "\u001B[0m";
     private static final Order ORDER = new Order();
-    private static Scanner scanner = new Scanner(System.in);
+    private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         displayHomeScreen();
@@ -139,113 +139,51 @@ public class CustomerUI {
         for (String keyword : keywordsToColor) {
             menu = menu.replace(keyword, ORANGE + keyword + RESET);
         }
-
         System.out.println(menu);
 
-        // remove later
         CrustType crust = promptCrust();
         orderDetails.append("+ ").append(crust);
-        System.out.printf("%s%n", orderDetails);
-
-        System.out.print("\n");
+        System.out.printf("%s%n%n", orderDetails);
 
         Size size = promptSize();
         orderDetails.append(", ").append(size.getPieSize());
         System.out.printf("%s%n", orderDetails);
 
         boolean isStuffCrust = promptYesNo("stuffed crust?");
-
         Pizza pizza = new Pizza(crust, size, isStuffCrust);
 
-        String chooseSauce = """
-                CHOOSE sauce. (1) Marinara - (2) Alfredo - (3) Pesto - (4) BBQ
-                              (5) Buffalo  - (6) Olive Oil
-                """;
-        System.out.println(chooseSauce);
-
-        String sauceInput = promptText();
-        SauceType sauceType = null;
-
-        switch (sauceInput) {
-            case "1" -> sauceType = SauceType.MARINARA;
-            case "2" -> sauceType = SauceType.ALFREDO;
-            case "3" -> sauceType = SauceType.PESTO;
-            case "4" -> sauceType = SauceType.BBQ;
-            case "5" -> sauceType = SauceType.BUFFALO;
-            case "6" -> sauceType = SauceType.OLIVE_OIL;
-            default -> System.out.println("Option doesn't exist");
-        }
-        Sauce sauce = new Sauce(sauceType);
+        Sauce sauce = promptSauce();
         pizza.addIncludedToppings(sauce);
-        //regular toppings
-
-        orderDetails.append(", ").append(sauceType);
+        orderDetails.append(", ").append(sauce.getDescription());
         System.out.printf("%s%n", orderDetails);
 
-        String chooseRegularTopping = """
-                CHOOSE regular topping. (1) Onions  (2) Mushrooms (3) Bell Peppers (4) Olives (5) Tomatoes
-                                            (6) Spinach  (7) Basil  (8) Pineapple  (9) Anchovies
-                """;
-        System.out.println(chooseRegularTopping);
 
-        String regToppingInput = promptText();
-        RegularType regularTopping = null;
-
-        switch (regToppingInput) {
-            case "1" -> regularTopping = RegularType.ONIONS;
-            case "2" -> regularTopping = RegularType.MUSHROOMS;
-            case "3" -> regularTopping = RegularType.BELL_PEPPERS;
-            case "4" -> regularTopping = RegularType.OLIVES;
-            case "5" -> regularTopping = RegularType.TOMATOES;
-            case "6" -> regularTopping = RegularType.SPINACH;
-            case "7" -> regularTopping = RegularType.BASIL;
-            case "8" -> regularTopping = RegularType.PINEAPPLE;
-            case "9" -> regularTopping = RegularType.ANCHOVIES;
-            default -> {
-                regularTopping = null;
-                System.out.println("Option doesn't exist");
-            }
-        }
-        RegularTopping regularTopping1 = new RegularTopping(regularTopping);
-        pizza.addIncludedToppings(regularTopping1);
-
-        orderDetails.append(", ").append(regularTopping);
+        RegularTopping regularTopping = promptRegularTopping();
+        pizza.addIncludedToppings(regularTopping);
+        orderDetails.append(", ").append(regularTopping.getDescription());
         System.out.printf("%s%n", orderDetails);
 
-        String chooseCheese = """
-                CHOOSE cheese.(1) Mozzarella  (2) Parmesan  (3) Ricotta
-                              (4) Goat Cheese (5) Feta""";
-        System.out.println(chooseCheese);
-
-        String cheeseInput = promptText();
-        CheeseType cheeseType = null;
-
-        switch (cheeseInput) {
-            case "1" -> cheeseType = CheeseType.MOZZARELLA;
-            case "2" -> cheeseType = CheeseType.PARMESAN;
-            case "3" -> cheeseType = CheeseType.RICOTTA;
-            case "4" -> cheeseType = CheeseType.GOAT_CHEESE;
-            case "5" -> cheeseType = CheeseType.FETA;
-            default -> System.out.println("Option doesn't exist");
-        }
-
-        System.out.print("extra cheese?(y/n): ");
-        String extraInput = promptText();
-
-        Boolean extra = extraInput.contains("y");
-        Cheese cheese = new Cheese(cheeseType, extra, size);
-
+        Cheese cheese = promptCheese(size);
         pizza.addPremiumToppings(cheese);
-
-        orderDetails.append(", ").append(cheeseType);
+        orderDetails.append(", ").append(cheese.getDescription());
         System.out.printf("%s%n", orderDetails);
 
-        System.out.println("Order correct?(y/n)");
-        String confirm = promptText();
-        ORDER.addItem(pizza);
+        Meat meat = promptMeat(size);
+        pizza.addPremiumToppings(meat);
+        orderDetails.append(", ").append(meat.getDescription());
+        System.out.printf("%s%n", orderDetails);
 
-        if (confirm.contains("y")) {
+        RegularTopping side = promptSide();
+        pizza.addIncludedToppings(side);
+        orderDetails.append(", ").append(side.getDescription());
+        System.out.printf("%s%n", orderDetails);
+
+
+        if (promptYesNo("confirm order")) {
+            ORDER.addItem(pizza);
             System.out.printf("Total: $%.2f%n", pizza.getPrice());
+        } else {
+            System.out.println("order canceled.");
         }
     }
 
@@ -283,7 +221,8 @@ public class CustomerUI {
                 case "2" -> crust = CrustType.REGULAR;
                 case "3" -> crust = CrustType.THICK;
                 case "4" -> crust = CrustType.CAULIFLOWER;
-            };
+            }
+            ;
 
             if (crust != null) {
                 valid = true;
@@ -291,6 +230,8 @@ public class CustomerUI {
                 System.err.println("Invalid option. ENTER 1-4");
             }
         }
+
+
         return crust;
     }
 
@@ -306,7 +247,8 @@ public class CustomerUI {
                 case "1" -> size = Size.SMALL;
                 case "2" -> size = Size.MEDIUM;
                 case "3" -> size = Size.LARGE;
-            };
+            }
+            ;
 
             if (size != null) {
                 valid = true;
@@ -325,12 +267,12 @@ public class CustomerUI {
             System.out.printf("%s (y/n): ", message);
             String input = promptText().toLowerCase();
 
-            if (input.equalsIgnoreCase("y") || input.equalsIgnoreCase("yes")) {
+            if (input.equals("y") || input.equals("yes")) {
                 answer = true;
                 valid = true;
 
-            } else if (input.equalsIgnoreCase("n") || input.equalsIgnoreCase("no")) {
-                answer = true;
+            } else if (input.equals("n") || input.equals("no")) {
+                answer = false;
                 valid = true;
 
             } else {
@@ -340,15 +282,154 @@ public class CustomerUI {
         return answer;
     }
 
-    public static SauceType promptSauce() {
-        return null;
+    public static Sauce promptSauce() {
+        boolean valid = false;
+        SauceType sauceType = null;
+
+        while (!valid) {
+            System.out.print("--CHOOSE sauce. (1) Marinara - (2) Alfredo - (3) Pesto - (4) BBQ - (5) Buffalo  - (6) Olive Oil ");
+            String sauceInput = promptText();
+
+            switch (sauceInput) {
+                case "1" -> sauceType = SauceType.MARINARA;
+                case "2" -> sauceType = SauceType.ALFREDO;
+                case "3" -> sauceType = SauceType.PESTO;
+                case "4" -> sauceType = SauceType.BBQ;
+                case "5" -> sauceType = SauceType.BUFFALO;
+                case "6" -> sauceType = SauceType.OLIVE_OIL;
+                default -> System.out.println("Option doesn't exist");
+            }
+
+            if (sauceType != null) {
+                valid = true;
+            } else {
+                System.err.println("Option doesn't exist. ENTER 1-6");
+            }
+        }
+
+        Sauce selectedSauce = new Sauce(sauceType);
+        return selectedSauce;
     }
 
-    public static RegularType promptRegularTopping() {
-        return null;
+    public static RegularTopping promptRegularTopping() {
+        boolean valid = false;
+        RegularType regularType = null;
+
+        while (!valid) {
+            System.out.print("""
+                    CHOOSE regular topping. (1) Onions  (2) Mushrooms (3) Bell Peppers (4) Olives (5) Tomatoes
+                                                (6) Spinach  (7) Basil  (8) Pineapple  (9) Anchovies
+                    """);
+            String regToppingInput = promptText();
+
+            switch (regToppingInput) {
+                case "1" -> regularType = RegularType.ONIONS;
+                case "2" -> regularType = RegularType.MUSHROOMS;
+                case "3" -> regularType = RegularType.BELL_PEPPERS;
+                case "4" -> regularType = RegularType.OLIVES;
+                case "5" -> regularType = RegularType.TOMATOES;
+                case "6" -> regularType = RegularType.SPINACH;
+                case "7" -> regularType = RegularType.BASIL;
+                case "8" -> regularType = RegularType.PINEAPPLE;
+                case "9" -> regularType = RegularType.ANCHOVIES;
+                default -> System.out.println("Option doesn't exist");
+            }
+
+            if (regularType != null) {
+                valid = true;
+            } else {
+                System.err.println("Option doesn't exist. ENTER 1-9");
+            }
+        }
+
+        RegularTopping selectedRegType = new RegularTopping(regularType);
+        return selectedRegType;
     }
 
-    public static CheeseType promptCheese() {
-        return null;
+    public static Cheese promptCheese(Size size) {
+        boolean valid = false;
+        CheeseType cheeseType = null;
+
+        while (!valid) {
+            String chooseCheese = """
+                    CHOOSE cheese.(1) Mozzarella  (2) Parmesan  (3) Ricotta
+                                  (4) Goat Cheese (5) Feta""";
+            System.out.print(chooseCheese);
+            String cheeseInput = promptText();
+
+            switch (cheeseInput) {
+                case "1" -> cheeseType = CheeseType.MOZZARELLA;
+                case "2" -> cheeseType = CheeseType.PARMESAN;
+                case "3" -> cheeseType = CheeseType.RICOTTA;
+                case "4" -> cheeseType = CheeseType.GOAT_CHEESE;
+                case "5" -> cheeseType = CheeseType.FETA;
+                default -> System.out.println("Option doesn't exist");
+            }
+
+            if (cheeseType != null) {
+                valid = true;
+            } else {
+                System.err.println("Option doesn't exist. ENTER 1-5");
+            }
+        }
+
+        boolean extra = promptYesNo("Extra cheese");
+        Cheese cheese = new Cheese(cheeseType, extra, size);
+        return cheese;
+    }
+
+    public static Meat promptMeat(Size size) {
+        boolean valid = false;
+        MeatType meatType = null;
+
+        while (!valid) {
+            String chooseMeat = """
+                    CHOOSE cheese.(1) Pepperoni  (2) Sausage  (3) Ham
+                                  (4) Bacon (5) Chicken (6) Meatball
+                    option:\s""";
+
+            System.out.print(chooseMeat);
+            String meatInput = promptText();
+
+            switch (meatInput) {
+                case "1" -> meatType = MeatType.PEPPERONI;
+                case "2" -> meatType = MeatType.SAUSAGE;
+                case "3" -> meatType = MeatType.HAM;
+                case "4" -> meatType = MeatType.BACON;
+                case "5" -> meatType = MeatType.CHICKEN;
+                case "6" -> meatType = MeatType.MEATBALL;
+                default -> System.out.println("Option doesn't exist");
+            }
+
+            if (meatType != null) {
+                valid = true;
+            } else {
+                System.err.println("Option doesn't exist. ENTER 1-6");
+            }
+        }
+
+        boolean extra = promptYesNo("extra meat");
+        Meat meat = new Meat(meatType, extra, size);
+        return meat;
+    }
+
+    public static RegularTopping promptSide() {
+        while (true) {
+            System.out.print("""
+                    ADD sides. (1) Onions  (2) Mushrooms
+                    option:\s""");
+
+            RegularType side = switch (promptText()) {
+                case "1" -> RegularType.RED_PEPPER;
+                case "2" -> RegularType.PARMESAN;
+                default -> null;
+            };
+
+            if (side != null) {
+                return new RegularTopping(side);
+            }
+
+            System.err.println("side doesn't exist. ENTER (1) or (2)");
+        }
     }
 }
