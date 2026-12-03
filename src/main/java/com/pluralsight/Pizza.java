@@ -46,26 +46,12 @@ public class Pizza implements Consumable {
 
     @Override
     public String getDescription() {
-        String finalReceipt = """
-                 ###--------JOE'S PIZZA-------###
-                            ORDER # 0042
-                 --------------------------------
-                1  Thick Crust Pizza (12")  $13.50
-                   BBQ sauce
-                   Onions
-                   Ricotta cheese
-                
-                1  Sprite (Large)            $3.00
-                 ---------------------------------
-                TOTAL                       $16.50
-                """;
         String pieDetails = String.format("%s Crust Pizza (%s)",
                 this.crust.toString(),
                 this.size.getPieSize());
 
         return pieDetails;
     }
-
 
     public String getDetails(){
         StringBuilder stringBuilder = new StringBuilder();

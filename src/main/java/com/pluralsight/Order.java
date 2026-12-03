@@ -32,7 +32,6 @@ public class Order {
     }
 
     public String checkout() {
-        //+ Cauliflower Crust Pizza (16") width: 31
         DateTimeFormatter orderNumberFormat = DateTimeFormatter.ofPattern("mmss");
         String formattedDate = this.now.format(orderNumberFormat);
 

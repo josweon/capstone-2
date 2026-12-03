@@ -129,47 +129,20 @@ public class CustomerUI {
                 ###----------------------------------------------------------------------------------------------------###""";
 
         System.out.println(menu);
-        System.out.println("CHOOSE crust. (1) Thin - (2) Regular - (3) Thick - (4) Cauliflower");
-        String crustInput = promptText();
-
-        CrustType crust;
-
-        switch (crustInput) {
-            case "1" -> crust = CrustType.THIN;
-            case "2" -> crust = CrustType.REGULAR;
-            case "3" -> crust = CrustType.THICK;
-            case "4" -> crust = CrustType.CAULIFLOWER;
-            default -> {
-                crust = null;
-                System.out.println("Option doesn't exist");
-            }
-        }
 
         // remove later
+        CrustType crust = promptCrust();
         orderDetails.append("+ ").append(crust);
         System.out.printf("%s%n", orderDetails);
 
-        System.out.println("CHOOSE pie size. (1) 8\" - (2) 12\" - (3) 16\"");
-        String sizeInput = promptText();
+        System.out.print("\n");
 
-        Size size = null;
-
-        switch (sizeInput) {
-            case "1" -> size = Size.SMALL;
-            case "2" -> size = Size.MEDIUM;
-            case "3" -> size = Size.LARGE;
-            default -> System.out.println("Option doesn't exist");
-        }
-
-        // remove later
-        assert size != null;
+        Size size = promptSize();
         orderDetails.append(", ").append(size.getPieSize());
         System.out.printf("%s%n", orderDetails);
 
-        System.out.print("stuffed crust?(y/n): ");
-        String stuffedInput = promptText();
+        boolean isStuffCrust = promptYesNo("stuffed crust?");
 
-        Boolean isStuffCrust = stuffedInput.contains("y");
         Pizza pizza = new Pizza(crust, size, isStuffCrust);
 
         String chooseSauce = """
@@ -262,7 +235,7 @@ public class CustomerUI {
         if (confirm.contains("y")) {
             System.out.printf("Total: $%.2f%n", pizza.getPrice());
 
-        //FOR MEATS
+            //FOR MEATS
 //        String chooseCheese = """
 //                CHOOSE cheese.(1) Mozzarella  (2) Parmesan  (3) Ricotta
 //                              (4) Goat Cheese (5) Feta""";
@@ -301,5 +274,87 @@ public class CustomerUI {
     public static String promptText() {
         String text = scanner.nextLine();
         return text.trim();
+    }
+
+    public static CrustType promptCrust() {
+        boolean valid = false;
+        CrustType crust = null;
+
+        while (!valid) {
+            System.out.print("--CHOOSE crust. (1) Thin - (2) Regular - (3) Thick - (4) Cauliflower\noption: ");
+            String crustInput = promptText();
+
+            switch (crustInput) {
+                case "1" -> crust = CrustType.THIN;
+                case "2" -> crust = CrustType.REGULAR;
+                case "3" -> crust = CrustType.THICK;
+                case "4" -> crust = CrustType.CAULIFLOWER;
+            };
+
+            if (crust != null) {
+                valid = true;
+            } else {
+                System.err.println("Invalid option. ENTER 1-4");
+            }
+        }
+        return crust;
+    }
+
+    public static Size promptSize() {
+        boolean valid = false;
+        Size size = null;
+
+        while (!valid) {
+            System.out.print("--CHOOSE pie size. (1) 8\" - (2) 12\" - (3) 16\"\noption: ");
+            String sizeInput = promptText();
+
+            switch (sizeInput) {
+                case "1" -> size = Size.SMALL;
+                case "2" -> size = Size.MEDIUM;
+                case "3" -> size = Size.LARGE;
+            };
+
+            if (size != null) {
+                valid = true;
+            } else {
+                System.err.println("Invalid option. ENTER 1-3");
+            }
+        }
+        return size;
+    }
+
+    public static boolean promptYesNo(String message) {
+        boolean valid = false;
+        boolean answer = false;
+
+        while (!valid) {
+            System.out.printf("%s (y/n): ", message);
+            String input = promptText().toLowerCase();
+
+            if (input.equalsIgnoreCase("y") || input.equalsIgnoreCase("yes")) {
+                answer = true;
+                valid = true;
+
+            } else if (input.equalsIgnoreCase("n") || input.equalsIgnoreCase("no")) {
+                answer = true;
+                valid = true;
+
+            } else {
+                System.err.println("Invalid option. Enter y or n.");
+            }
+        }
+        return answer;
+    }
+
+    public static SauceType promptSauce() {
+        return null;
+    }
+
+    public static RegularType promptRegularTopping() {
+        return null;
+    }
+
+    public static CheeseType promptCheese() {
+        return null;
     }
 }
