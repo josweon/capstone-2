@@ -63,6 +63,7 @@ public class CustomerUI {
     }
 
     public static void addGarlicKnotsMenu() {
+        order.addItem(new GarlicKnots());
     }
 
     public static void addDrinkMenu() {
@@ -102,7 +103,7 @@ public class CustomerUI {
         Drink drink = new Drink(flavor, size);
         order.addItem(drink);
 
-        System.out.println(drink.getName() + "-$" + drink.getPrice() + " added to cart");
+        System.out.println(drink.getDescription() + "-$" + drink.getPrice() + " added to cart");
     }
 
     public static void addPizzaMenu() {
@@ -284,6 +285,7 @@ public class CustomerUI {
 
     public static void displayCheckoutScreen() {
         System.out.println("==* C H E C K O U T*==");
+        System.out.println("\n");
         String orderDetails = order.checkout();
 
         System.out.println(orderDetails);
@@ -291,7 +293,7 @@ public class CustomerUI {
         String checkout = promptText();
 
         if (checkout.contains("y")) {
-            TransactionFileManager.saveOrderToReceipt(orderDetails);
+            TransactionFileManager.saveOrderToReceipt(order.getNow(), orderDetails);
             System.out.println("success");
         }
     }

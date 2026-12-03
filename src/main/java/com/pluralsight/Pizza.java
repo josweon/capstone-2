@@ -45,7 +45,7 @@ public class Pizza implements Consumable {
 
 
     @Override
-    public String getName() {
+    public String getDescription() {
         String finalReceipt = """
                  ###--------JOE'S PIZZA-------###
                             ORDER # 0042
@@ -66,26 +66,28 @@ public class Pizza implements Consumable {
         return pieDetails;
     }
 
-    @Override
+
     public String getDetails(){
         StringBuilder stringBuilder = new StringBuilder();
 
         if (isStuffCrust) {
-            stringBuilder.append("Stuffed crust\n");
+            stringBuilder.append("\tStuffed crust\n");
         }
 
         for (IncludedTopping<?> s : this.includedToppings) {
-            stringBuilder.append(s.getName()).append("\n");
+            stringBuilder.append("\t").append(s.getDescription()).append("\n");
         }
 
         for (PremiumTopping<?> p : this.premiumToppings) {
             if (p.isExtra()) {
-                stringBuilder.append("EXTRA ");
+                String pExtra = String.format("\tEXTRA %s%n", p.getDescription());
+                stringBuilder.append(pExtra);
+            } else {
+                stringBuilder.append("\t").append(p.getDescription()).append("\n");
             }
-            stringBuilder.append(p.getName()).append("\n");
         }
 
-        return stringBuilder.toString().stripTrailing();
+        return stringBuilder.toString();
     }
 
     public double getPiePrice() {

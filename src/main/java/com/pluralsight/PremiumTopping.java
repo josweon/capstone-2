@@ -20,7 +20,7 @@ public abstract class PremiumTopping <T extends Enum<T>> implements Consumable{
     }
 
     @Override
-    public String getName(){
+    public String getDescription(){
         String description = this.premiumType.toString();
         return description;
     }

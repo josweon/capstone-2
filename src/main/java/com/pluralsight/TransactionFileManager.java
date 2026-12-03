@@ -9,9 +9,8 @@ import java.time.format.DateTimeFormatter;
 public class TransactionFileManager {
     private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
 
-    public static void saveOrderToReceipt(String orderDetails){
-        LocalDateTime now = LocalDateTime.now();
-        String formattedDate = now.format(formatter);
+    public static void saveOrderToReceipt(LocalDateTime time, String orderDetails){
+        String formattedDate = time.format(formatter);
 
         String filePath = String.format("src/main/resources/%s.txt", formattedDate);
 

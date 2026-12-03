@@ -8,7 +8,7 @@ public abstract class IncludedTopping<T extends Enum<T>> implements Consumable {
     }
 
     @Override
-    public String getName() {
+    public String getDescription() {
         String description = this.regularType.toString();
         return description;
     }

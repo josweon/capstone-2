@@ -4,7 +4,7 @@ public class GarlicKnots implements Consumable {
     private static final double PRICE = 1.50;
 
     @Override
-    public String getName() {
+    public String getDescription() {
         return "Garlic Knots";
     }
 

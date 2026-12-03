@@ -21,7 +21,7 @@ class DrinkTest {
     void test_getName() {
         Drink testDrinkDetails = new Drink(DrinkFlavor.SPRITE, Size.LARGE);
 
-        String actual = testDrinkDetails.getName();
+        String actual = testDrinkDetails.getDescription();
         String expected = "Sprite (Large)";
 
         assertEquals(expected, actual);
