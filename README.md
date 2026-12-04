@@ -17,8 +17,8 @@ Some notable features include:
 ## Features
 <p align="center">
     <img src= "assets/welcome_screen.png" alt="Welcome Screen">
-    <img src="assets/view_menu.png" alt="Full Menu">
-    <img src="assets/order_track.png" alt="Search">
+    <img src="assets/view_menu.png" alt="Pizza Menu">
+    <img src="assets/order_track.png" alt="Receipts">
 </p>
 
 ## How To Run
@@ -35,7 +35,12 @@ git clone https://github.com/josweon/capstone-2.git
 4. Follow the numbered prompts to build and check out an order. Confirmed receipts are written to `src/main/resources/`.
 
 ## Class Diagram
+### Before
+<p align="center">
+    <img src= "assets/iteration1_uml.png" alt="Welcome Screen">
+</p>
 
+### After
 ```mermaid
 classDiagram
     direction TB
