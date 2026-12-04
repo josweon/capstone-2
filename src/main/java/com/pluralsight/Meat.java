@@ -1,5 +1,8 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.MeatType;
+import com.pluralsight.enums.Size;
+
 public class Meat extends PremiumTopping<MeatType> {
     private static final double SMALL_PRICE = 1.00;
     private static final double MEDIUM_PRICE = 2.00;

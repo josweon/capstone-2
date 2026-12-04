@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.SauceType;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

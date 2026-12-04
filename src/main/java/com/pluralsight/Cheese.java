@@ -1,6 +1,9 @@
 package com.pluralsight;
 
 
+import com.pluralsight.enums.CheeseType;
+import com.pluralsight.enums.Size;
+
 public class Cheese extends PremiumTopping<CheeseType>{
     private static final double SMALL_PRICE = 0.75;
     private static final double MEDIUM_PRICE = 1.50;

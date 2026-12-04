@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.enums;
 
 public enum RegularType {
     ONIONS("Onions"),

@@ -1,5 +1,8 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.CrustType;
+import com.pluralsight.enums.Size;
+
 import java.util.ArrayList;
 
 public class Pizza implements Consumable {

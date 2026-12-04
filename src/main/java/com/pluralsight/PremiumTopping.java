@@ -1,5 +1,7 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.Size;
+
 public abstract class PremiumTopping <T extends Enum<T>> implements Consumable{
     private final T premiumType;
     private boolean extra;

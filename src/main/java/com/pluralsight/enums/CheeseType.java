@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.enums;
 
 public enum CheeseType {
     MOZZARELLA("Mozzarella cheese"),

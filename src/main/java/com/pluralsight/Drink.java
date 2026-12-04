@@ -1,5 +1,8 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.DrinkFlavor;
+import com.pluralsight.enums.Size;
+
 public class Drink implements Consumable {
     private final Size size;
     private final DrinkFlavor flavor;
