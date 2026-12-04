@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 import java.util.Scanner;
 
 public class CustomerUI {
+
+    //region Constants
     private static final String ORANGE = "\u001B[38;5;208m";
     private static final String RESET = "\u001B[0m";
     private static final String GREEN = "\u001B[32m";
@@ -14,10 +16,16 @@ public class CustomerUI {
     private static final String MINUS = RED + "-" + RESET;
 
     private static final Order ORDER = new Order();
-    private static final Scanner scanner = new Scanner(System.in);
+    private static final Scanner SCANNER = new Scanner(System.in);
+    //endregion
 
     public static void main(String[] args) {
+        displayTitleScreen();
+        displayHomeScreen();
+    }
 
+    //region Displays
+    private static void displayTitleScreen() {
         String banner = """
                 ╔══════════════════════════════════════════════════════╗
                 ║                                                      ║
@@ -35,10 +43,8 @@ public class CustomerUI {
                             =* press ENTER to continue *=
                 """.formatted(ORANGE, RESET, ORANGE, RESET);
         System.out.println(banner);
-        scanner.nextLine();
-        displayHomeScreen();
+        SCANNER.nextLine();
     }
-
 
     public static void displayHomeScreen() {
         String menu = """
@@ -97,6 +103,159 @@ public class CustomerUI {
 
     }
 
+    private static String displayPizzaMenu() {
+        String pizzaMenu = """
+                order pizza.
+                ####---------------------------------------------------------------------------------------------------###
+                ----     crust.    |    pie size.   |   sauces.  |    regular toppings.    |       premium toppings.     |
+                |P | ------------- | -------------- | ---------- | ----------------------- | --------------------------- |
+                |I |  Thin         |  8"  - $8.50   |  Marinara  |  Onions * Mushrooms     |    cheese     |    meats    |
+                |Z |  Regular      |  12" - $12     |  Alfredo   |  Bell Peppers * Olives  | ------------- | ----------- |
+                |Z |  Thick        |  16" - $16.50  |  Pesto     |  Tomatoes * Spinach     |  Mozzarella   |  Pepperoni  |
+                |A |  Cauliflower  |                |  BBQ       |  Basil * Pineapple      |  Parmesan     |  Sausage    |
+                ----               |                |  Buffalo   |  Anchovies              |  Ricotta      |  Ham        |
+                |                  |                |  Olive Oil |                         |  Goat Cheese  |  Bacon      |
+                |                  |                |            |        --sides--        |  Feta         |  Chicken    |
+                |                  |                |            |  Red Pepper * Parmesan  |               |  Meatball   |
+                |--------------------------------------------------------------------------------------------------------|
+                |      -All regular toppings are *FREE*                       cheese.                  meats.            |
+                |                                             PIE SIZE: [8"]   [12"]  [16"]     [8"]   [12"]  [16"]      |                                                  $0.75 $1.50 $2.25
+                |      -Prices PER premium topping ->         PRICE:    $0.75  $1.50  $2.25      $1     $2     $3        |
+                |                                             EXTRA:    $0.30  $0.60  $0.90     $0.50   $1    $1.50      |
+                ###----------------------------------------------------------------------------------------------------###""";
+
+        String[] keywordsToColor = {"order pizza.", "crust.", "pie size.",
+                "sauces.", "regular toppings.",
+                "premium toppings.", "cheese.",
+                "meats.", "*FREE*", "PER", "P ", "I ", "Z ", "Z ", "A "};
+
+        for (String keyword : keywordsToColor) {
+            pizzaMenu = pizzaMenu.replace(keyword, ORANGE + keyword + RESET);
+        }
+        return pizzaMenu;
+    }
+
+    public static void displayCurrentOrder() {
+        System.out.printf("\n%scurrent order.%s%n", ORANGE, RESET);
+
+        if (ORDER.getOrderedItems().isEmpty()) {
+            System.out.println("(empty)\n");
+            return;
+        }
+
+
+        for (int i = 0; i < ORDER.getOrderedItems().size(); i++) {
+            Consumable item = ORDER.getOrderedItems().get(i);
+            System.out.printf("+ %-28s $%.2f%n",
+                    item.getDescription(), item.getPrice());
+
+            if (item instanceof Pizza) {
+                Pizza pizza = (Pizza) item;
+                String pizzaDetails = pizza.getDetails();
+                System.out.print(pizzaDetails);
+            }
+        }
+
+        System.out.printf("%nTOTAL: $%.2f%n%n", ORDER.getOrderTotal());
+    }
+    //endregion
+
+    //region Prompters
+    public static CrustType promptCrust(StringBuilder pieDetails) {
+        boolean valid = false;
+        CrustType crust = null;
+
+        do {
+            System.out.printf("""
+                    --CHOOSE%s crust.%s
+                    (1) Thin,  (2) Regular
+                    (3) Thick, (4) Cauliflower
+                    
+                    option:\s""", ORANGE, RESET);
+            String crustInput = promptText();
+
+            switch (crustInput) {
+                case "1" -> crust = CrustType.THIN;
+                case "2" -> crust = CrustType.REGULAR;
+                case "3" -> crust = CrustType.THICK;
+                case "4" -> crust = CrustType.CAULIFLOWER;
+            }
+
+            if (crust != null) {
+                pieDetails.append("\n").append(PLUS).append(crust);
+                System.out.printf("%s%n", pieDetails);
+                valid = true;
+
+            } else {
+                System.out.println("\nOption doesn't exist. ENTER 1-4");
+            }
+        } while (!valid);
+
+        return crust;
+    }
+
+    public static Size promptPieSize(StringBuilder pieDetails) {
+        boolean valid = false;
+        Size size = null;
+
+        do {
+            System.out.printf("""
+                    --CHOOSE%s pie size.%s
+                    (1) 8"
+                    (2) 12"
+                    (3) 16"
+                    
+                    option:\s""", ORANGE, RESET);
+
+            String sizeInput = promptText();
+
+            switch (sizeInput) {
+                case "1" -> size = Size.SMALL;
+                case "2" -> size = Size.MEDIUM;
+                case "3" -> size = Size.LARGE;
+            }
+
+            if (size != null) {
+                pieDetails.append(", ").append(size.getPieSize());
+                System.out.printf("%s%n", pieDetails);
+                valid = true;
+
+            } else {
+                System.out.println("\nOption doesn't exist. ENTER 1-3");
+            }
+        } while (!valid);
+
+        return size;
+    }
+
+    public static boolean promptYesNo(String message) {
+        boolean valid = false;
+        boolean answer = false;
+
+        do {
+            System.out.printf("%s (y/n): ", message);
+            String input = promptText().toLowerCase();
+
+            switch (input) {
+                case "y", "yes" -> {
+                    answer = true;
+                    valid = true;
+                }
+                case "n", "no" -> valid = true;
+                default -> System.out.println("\nInvalid option. Enter y or n");
+            }
+        } while (!valid);
+
+        return answer;
+    }
+
+    public static String promptText() {
+        String text = SCANNER.nextLine();
+        return text.trim();
+    }
+    //endregion
+
+    //region Add Order Items
     public static void addGarlicKnotsMenu() {
         GarlicKnot garlicKnot = new GarlicKnot();
         System.out.printf("%s%s - $%.2f added!%n%n", PLUS, garlicKnot.getDescription(), garlicKnot.getPrice());
@@ -195,43 +354,12 @@ public class CustomerUI {
     }
 
     public static void addPizzaMenu() {
-
-
         StringBuilder pieDetails = new StringBuilder();
-        //@done: Add colored accents to headings
-        String menu = """
-                order pizza.
-                ####---------------------------------------------------------------------------------------------------###
-                ----     crust.    |    pie size.   |   sauces.  |    regular toppings.    |       premium toppings.     |
-                |P | ------------- | -------------- | ---------- | ----------------------- | --------------------------- |
-                |I |  Thin         |  8"  - $8.50   |  Marinara  |  Onions * Mushrooms     |    cheese     |    meats    |
-                |Z |  Regular      |  12" - $12     |  Alfredo   |  Bell Peppers * Olives  | ------------- | ----------- |
-                |Z |  Thick        |  16" - $16.50  |  Pesto     |  Tomatoes * Spinach     |  Mozzarella   |  Pepperoni  |
-                |A |  Cauliflower  |                |  BBQ       |  Basil * Pineapple      |  Parmesan     |  Sausage    |
-                ----               |                |  Buffalo   |  Anchovies              |  Ricotta      |  Ham        |
-                |                  |                |  Olive Oil |                         |  Goat Cheese  |  Bacon      |
-                |                  |                |            |        --sides--        |  Feta         |  Chicken    |
-                |                  |                |            |  Red Pepper * Parmesan  |               |  Meatball   |
-                |--------------------------------------------------------------------------------------------------------|
-                |      -All regular toppings are *FREE*                       cheese.                  meats.            |
-                |                                             PIE SIZE: [8"]   [12"]  [16"]     [8"]   [12"]  [16"]      |                                                  $0.75 $1.50 $2.25
-                |      -Prices PER premium topping ->         PRICE:    $0.75  $1.50  $2.25      $1     $2     $3        |
-                |                                             EXTRA:    $0.30  $0.60  $0.90     $0.50   $1    $1.50      |
-                ###----------------------------------------------------------------------------------------------------###""";
-
-        String[] keywordsToColor = {"order pizza.", "crust.", "pie size.",
-                "sauces.", "regular toppings.",
-                "premium toppings.", "cheese.",
-                "meats.", "*FREE*", "PER", "P ", "I ", "Z ", "Z ", "A "};
-
-        for (String keyword : keywordsToColor) {
-            menu = menu.replace(keyword, ORANGE + keyword + RESET);
-        }
-        System.out.println(menu);
+        String pizzaMenu = displayPizzaMenu();
+        System.out.println(pizzaMenu);
 
         Pizza pizza = null;
         boolean validPizza = false;
-
         do {
             System.out.print("""
                     \t==* CHOOSE YOUR PIZZA *==
@@ -256,7 +384,7 @@ public class CustomerUI {
                 }
                 case "2" -> pizza = createMargherita();
                 case "3" -> pizza = createVeggie();
-                default -> System.out.println("Option doesn't exist. ENTER 0-3.");
+                default -> System.out.println("\nOption doesn't exist. ENTER 0-3.");
             }
 
             if (pizza != null) {
@@ -264,8 +392,6 @@ public class CustomerUI {
             }
 
         } while (!validPizza);
-
-
         ORDER.addItem(pizza);
 
         addSaucesScreen(pizza);
@@ -281,109 +407,11 @@ public class CustomerUI {
         if (promptYesNo("Add this pizza to your order?")) {
             System.out.printf("Pizza added! %sConfirm%s at checkout.%n%n", GREEN, RESET);
         } else {
-            System.out.println("Pizza canceled...");
+            System.out.println("Pizza canceled.");
             ORDER.removeOrder();
         }
     }
 
-    //region Prompters
-    public static CrustType promptCrust(StringBuilder pieDetails) {
-        boolean valid = false;
-        CrustType crust = null;
-
-        do {
-            System.out.printf("""
-                    --CHOOSE%s crust.%s
-                    (1) Thin,  (2) Regular
-                    (3) Thick, (4) Cauliflower
-                    
-                    option:\s""", ORANGE, RESET);
-            String crustInput = promptText();
-
-            switch (crustInput) {
-                case "1" -> crust = CrustType.THIN;
-                case "2" -> crust = CrustType.REGULAR;
-                case "3" -> crust = CrustType.THICK;
-                case "4" -> crust = CrustType.CAULIFLOWER;
-            }
-            ;
-
-            if (crust != null) {
-                pieDetails.append("\n").append(PLUS).append(crust);
-                System.out.printf("%s%n", pieDetails);
-                valid = true;
-
-            } else {
-                System.out.println("\nOption doesn't exist. ENTER 1-4");
-            }
-        } while (!valid);
-
-        return crust;
-    }
-
-    public static Size promptPieSize(StringBuilder pieDetails) {
-        boolean valid = false;
-        Size size = null;
-
-        do {
-            System.out.printf("""
-                    --CHOOSE%s pie size.%s
-                    (1) 8"
-                    (2) 12"
-                    (3) 16"
-                    
-                    option:\s""", ORANGE, RESET);
-
-            String sizeInput = promptText();
-
-            switch (sizeInput) {
-                case "1" -> size = Size.SMALL;
-                case "2" -> size = Size.MEDIUM;
-                case "3" -> size = Size.LARGE;
-            }
-            ;
-
-            if (size != null) {
-                pieDetails.append(", ").append(size.getPieSize());
-                System.out.printf("%s%n", pieDetails);
-                valid = true;
-
-            } else {
-                System.out.println("\nOption doesn't exist. ENTER 1-3");
-            }
-        } while (!valid);
-
-        return size;
-    }
-
-    public static boolean promptYesNo(String message) {
-        boolean valid = false;
-        boolean answer = false;
-
-        do {
-            System.out.printf("%s (y/n): ", message);
-            String input = promptText().toLowerCase();
-
-            switch (input) {
-                case "y", "yes" -> {
-                    answer = true;
-                    valid = true;
-                }
-                case "n", "no" -> valid = true;
-                default -> System.out.println("\nInvalid option. Enter y or n");
-            }
-        } while (!valid);
-
-        return answer;
-    }
-
-    public static String promptText() {
-        String text = scanner.nextLine();
-        return text.trim();
-    }
-    //endregion
-
-    //region Add Toppings / Sauces Displays
     private static void addSaucesScreen(Pizza pizza) {
         SauceType[] sauces = {
                 SauceType.MARINARA,
@@ -492,12 +520,12 @@ public class CustomerUI {
                 if (selectedType != null) {
                     if (pizza.hasIncludedType(selectedType)) {
                         pizza.removeIncludedType(selectedType);
-                        System.out.printf("%n%s REMOVE %s%n", MINUS, selectedType.toString());
+                        System.out.printf("%n%s REMOVE %s%n", MINUS, selectedType);
                     } else {
                         pizza.addIncludedTopping(new RegularTopping(selectedType) {
                         });
 
-                        System.out.printf("%n%sADD %s%n", PLUS, selectedType.toString());
+                        System.out.printf("%n%sADD %s%n", PLUS, selectedType);
                     }
                 } else {
                     System.out.println("\nOption doesn't exist. ENTER 1-9");
@@ -675,6 +703,7 @@ public class CustomerUI {
     }
     //endregion
 
+    //region Checkout
     public static boolean displayCheckoutScreen() {
         if (!ORDER.hasRequiredItems()) {
             System.out.printf("ADD a %spizza.%s, %sdrink.%s or %sgarlic knot.%s before checkout!%n%n",
@@ -699,30 +728,7 @@ public class CustomerUI {
         ORDER.getOrderedItems().clear();
         return true;
     }
-
-    public static void displayCurrentOrder() {
-        System.out.printf("\n%scurrent order.%s%n", ORANGE, RESET);
-
-        if (ORDER.getOrderedItems().isEmpty()) {
-            System.out.println("(empty)\n");
-            return;
-        }
-
-
-        for (int i = 0; i < ORDER.getOrderedItems().size(); i++) {
-            Consumable item = ORDER.getOrderedItems().get(i);
-            System.out.printf("+ %-28s $%.2f%n",
-                    item.getDescription(), item.getPrice());
-
-            if (item instanceof Pizza) {
-                Pizza pizza = (Pizza) item;
-                String pizzaDetails = pizza.getDetails();
-                System.out.print(pizzaDetails);
-            }
-        }
-
-        System.out.printf("%nTOTAL: $%.2f%n%n", ORDER.getOrderTotal());
-    }
+    //endregion
 
     //region BONUS
     private static Pizza createMargherita() {
