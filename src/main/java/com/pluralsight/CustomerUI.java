@@ -17,16 +17,37 @@ public class CustomerUI {
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
+
+        String banner = """
+                ╔══════════════════════════════════════════════════════╗
+                ║                                                      ║
+                ║            ██  ██████  ███████ ▄ ███████             ║
+                ║            ██ ██    ██ ██      ▀ ██                  ║
+                ║            ██ ██    ██ █████     ███████             ║
+                ║       ██   ██ ██    ██ ██             ██             ║
+                ║        █████   ██████  ███████   ███████             ║
+                ║                                                      ║
+                ║            P  I  Z  Z  A     S  H  O  P              ║
+                ║                                                      ║
+                ║               " In %scrust.%s We %strust.%s "                ║
+                ╚══════════════════════════════════════════════════════╝
+
+                            =* press ENTER to continue *=
+                """.formatted(ORANGE, RESET, ORANGE, RESET);
+        System.out.println(banner);
+        scanner.nextLine();
         displayHomeScreen();
     }
 
+
+
     public static void displayHomeScreen() {
         String menu = """
-                ==* H O M E S C R E E N *=
-                1) New Order
+                ==* H O M E S C R E E N *==
+                1) New %sorder.%s
                 0) <- Exit
                 
-                ENTER option:\s""";
+                ENTER option:\s""".formatted(ORANGE, RESET);
 
         boolean exit = false;
 
@@ -40,19 +61,20 @@ public class CustomerUI {
                 default -> System.out.println("Invalid Option");
             }
         } while (!exit);
-        System.out.println("\n=* Joe's Pizza, the BEST in town *=");
+        String exitMessage = "\n=* Joe's, In %scrust.%s WE %strust.%s *=".formatted(ORANGE, RESET, ORANGE, RESET);
+        System.out.println(exitMessage);
     }
 
     public static void displayOrderScreen() {
         String menu = """
-                ==* O R D E R *=
-                1) Add Pizza
-                2) Add Drink
-                3) Add Garlic Knots
+                ==* O R D E R *==
+                1) Add %spizza.%s
+                2) Add %sdrink.%s
+                3) Add %sgarlic knots.%s
                 4) ->Checkout
                 0) <-Cancel Order
                 
-                ENTER option:\s""";
+                ENTER option:\s""".formatted(ORANGE, RESET, ORANGE, RESET, ORANGE, RESET);
 
         boolean exit = false;
         do {

@@ -2,16 +2,37 @@
 
 ## Project Summary
 
-**Joe's Pizza** is a Java CLI point-of-sale(POS) application for creating pizza orders. 
+**Joe's Pizza** is a Java CLI point-of-sale(POS) application for creating pizza orders. In *CRUST,* we *TRUST*.  
 
-## Features
+Some notable features include:
 - Customize pizzas with different;
   - `sizes`
   - `crusts`
   - `sauces`
   - `toppings`
 - Add `drinks` OR `garlic knots`
-- Review the order `total` and `check out`
+- Review item details and `prices`, then `confirm` or `cancel` checkout.
+- Save a timestamped `receipt` when checkout is confirmed.
+
+## Features
+<p align="center">
+    <img src= "assets/welcome_screen.png" alt="Welcome Screen">
+    <img src="assets/view_menu.png" alt="Full Menu">
+    <img src="assets/order_track.png" alt="Search">
+</p>
+
+## How To Run
+**Requires:** Java 17+ and IntelliJ
+
+1. Clone the repo:
+
+```
+git clone https://github.com/josweon/capstone-2.git
+```
+
+2. Open the folder in IntelliJ.
+3. Run `CustomerUI.java`
+4. Follow the numbered prompts to build and check out an order. Confirmed receipts are written to `src/main/resources/`.
 
 ## Class Diagram
 
