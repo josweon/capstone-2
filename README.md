@@ -204,3 +204,17 @@ classDiagram
     CustomerUI --> Order : uses
     CustomerUI ..> TransactionFileManager : saves receipt
 ```
+
+## Interesting Code
+```java
+    //fields used in Pizza Class
+    private static final double SMALL_PIE_PRICE = 8.50;
+    private static final double MEDIUM_PIE_PRICE = 12.00;
+    private static final double LARGE_PIE_PRICE = 16.50;
+
+    private final ArrayList<IncludedTopping<?>> includedToppings = new ArrayList<>();
+    private final ArrayList<PremiumTopping<?>> premiumToppings = new ArrayList<>();
+```
+## Future Improvements
+1. Add a graphical user interface.
+2. Allow customers to edit or remove individual items from an order.

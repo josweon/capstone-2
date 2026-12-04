@@ -10,8 +10,8 @@ public class Pizza implements Consumable {
     private static final double MEDIUM_PIE_PRICE = 12.00;
     private static final double LARGE_PIE_PRICE = 16.50;
 
-    private ArrayList<IncludedTopping<?>> includedToppings = new ArrayList<>();
-    private ArrayList<PremiumTopping<?>> premiumToppings = new ArrayList<>();
+    private final ArrayList<IncludedTopping<?>> includedToppings = new ArrayList<>();
+    private final ArrayList<PremiumTopping<?>> premiumToppings = new ArrayList<>();
     private final boolean isStuffCrust;
     private final CrustType crust;
     private final Size size;
