@@ -7,6 +7,10 @@ public abstract class IncludedTopping<T extends Enum<T>> implements Consumable {
         this.regularType = regularType;
     }
 
+    public T getType() {
+        return regularType;
+    }
+
     @Override
     public String getDescription() {
         // if type is side, include SIDE in the string

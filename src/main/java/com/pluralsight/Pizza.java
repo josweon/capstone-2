@@ -7,11 +7,11 @@ public class Pizza implements Consumable {
     private static final double MEDIUM_PIE_PRICE = 12.00;
     private static final double LARGE_PIE_PRICE = 16.50;
 
-    private ArrayList<IncludedTopping<?>> includedToppings = new ArrayList<>();
-    private ArrayList<PremiumTopping<?>> premiumToppings = new ArrayList<>();
-    private boolean isStuffCrust;
-    private CrustType crust;
-    private Size size;
+    private final ArrayList<IncludedTopping<?>> includedToppings = new ArrayList<>();
+    private final ArrayList<PremiumTopping<?>> premiumToppings = new ArrayList<>();
+    private final boolean isStuffCrust;
+    private final CrustType crust;
+    private final Size size;
 
     public Pizza(CrustType crust, Size size, boolean isStuffCrust) {
         this.isStuffCrust = isStuffCrust;
@@ -19,6 +19,68 @@ public class Pizza implements Consumable {
         this.crust = crust;
     }
 
+    public boolean hasSauce(SauceType type) {
+        for (IncludedTopping<?> topping : includedToppings) {
+            if (topping instanceof Sauce) {
+                Sauce sauce = (Sauce) topping;
+                if (sauce.getType() == type) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public void addSauce(SauceType type) {
+        if (!hasSauce(type)) {
+            includedToppings.add(new Sauce(type));
+        }
+    }
+
+    public void removeSauce(SauceType type) {
+        for (int i = includedToppings.size() - 1; i >= 0; i--) {
+            IncludedTopping<?> topping = includedToppings.get(i);
+            if (topping instanceof Sauce) {
+                Sauce sauce = (Sauce) topping;
+                if (sauce.getType() == type) {
+                    includedToppings.remove(i);
+                }
+            }
+        }
+    }
+
+    public boolean hasRegularTopping(RegularType regType) {
+        for (IncludedTopping<?> topping : this.includedToppings) {
+            if (topping instanceof RegularTopping) {
+                RegularTopping regular = (RegularTopping) topping;
+                if (regular.getType() == regType) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    // wrapper method to avoid adding duplicate toppings to pizza
+    public void addRegularTopping(RegularType regType) {
+        if (!hasRegularTopping(regType)) {
+            this.includedToppings.add(new RegularTopping(regType));
+        }
+    }
+
+    public void removeRegularTopping(RegularType type) {
+        int toppingCount = this.includedToppings.size();
+        for (int i = toppingCount - 1; i >= 0; i--) {
+            IncludedTopping<?> topping = includedToppings.get(i);
+
+            if (topping instanceof RegularTopping) {
+                RegularTopping regular = (RegularTopping) topping;
+                if (regular.getType() == type) {
+                    this.includedToppings.remove(i);
+                }
+            }
+        }
+    }
 
     public void addIncludedToppings(IncludedTopping<?> topping) {
         this.includedToppings.add(topping);
@@ -53,7 +115,7 @@ public class Pizza implements Consumable {
         return pieDetails;
     }
 
-    public String getDetails(){
+    public String getDetails() {
         StringBuilder stringBuilder = new StringBuilder();
 
         if (isStuffCrust) {
@@ -92,11 +154,7 @@ public class Pizza implements Consumable {
     public double getPrice() {
         double total = 0;
 
-        total += getPiePrice();
-
-        for (PremiumTopping<?> pTopping : this.premiumToppings) {
-            total += pTopping.getPrice();
-        }
+        total += getPiePrice() + getToppingsPrice();
 
         return total;
     }

@@ -2,6 +2,7 @@ package com.pluralsight;
 
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -84,6 +85,7 @@ class OrderTest {
         testOrderDescription.addItem(testPizza);
         testOrderDescription.addItem(testKnot);
         testOrderDescription.addItem(testDrink);
+        LocalDateTime now = LocalDateTime.now();
 
         String expected = """
                 Thick crust pizza (12")
@@ -92,7 +94,7 @@ class OrderTest {
                 Garlic Knots
                 Ginger Ale (Small)
                 Total: $17.00""";
-        String actual = testOrderDescription.checkout();
+        String actual = testOrderDescription.checkout(now);
 
         assertEquals(expected, actual);
     }

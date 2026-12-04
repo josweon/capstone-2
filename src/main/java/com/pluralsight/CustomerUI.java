@@ -6,6 +6,11 @@ import java.util.Scanner;
 public class CustomerUI {
     private static final String ORANGE = "\u001B[38;5;208m";
     private static final String RESET = "\u001B[0m";
+    private static final String GREEN = "\u001B[32m";
+    private static final String RED = "\u001B[31m";
+    private static final String PLUS = GREEN + "+" + RESET;
+    private static final String MINUS = RED + "-" + RESET;
+
     private static final Order ORDER = new Order();
     private static final Scanner scanner = new Scanner(System.in);
 
@@ -110,7 +115,7 @@ public class CustomerUI {
     }
 
     public static void addPizzaMenu() {
-        StringBuilder orderDetails = new StringBuilder();
+        StringBuilder pieDetails = new StringBuilder();
         //@todo: Add colored accents to headings
         String menu = """
                 ####---------------------------------------------------------------------------------------------------###
@@ -141,42 +146,30 @@ public class CustomerUI {
         }
         System.out.println(menu);
 
-        CrustType crust = promptCrust();
-        orderDetails.append("+ ").append(crust);
-        System.out.printf("%s%n%n", orderDetails);
 
-        Size size = promptSize();
-        orderDetails.append(", ").append(size.getPieSize());
-        System.out.printf("%s%n", orderDetails);
+        CrustType crust = promptCrust(pieDetails);
+        Size size = promptSize(pieDetails);
 
         boolean isStuffCrust = promptYesNo("stuffed crust?");
+        if (isStuffCrust) {
+            pieDetails.append(" (stuffed)");
+        }
+
         Pizza pizza = new Pizza(crust, size, isStuffCrust);
 
-        Sauce sauce = promptSauce();
-        pizza.addIncludedToppings(sauce);
-        orderDetails.append(", ").append(sauce.getDescription());
-        System.out.printf("%s%n", orderDetails);
-
-
-        RegularTopping regularTopping = promptRegularTopping();
-        pizza.addIncludedToppings(regularTopping);
-        orderDetails.append(", ").append(regularTopping.getDescription());
-        System.out.printf("%s%n", orderDetails);
+        addSaucesScreen(pizza);
+        addRegularToppingScreen(pizza);
 
         Cheese cheese = promptCheese(size);
         pizza.addPremiumToppings(cheese);
-        orderDetails.append(", ").append(cheese.getDescription());
-        System.out.printf("%s%n", orderDetails);
+
 
         Meat meat = promptMeat(size);
         pizza.addPremiumToppings(meat);
-        orderDetails.append(", ").append(meat.getDescription());
-        System.out.printf("%s%n", orderDetails);
+
 
         RegularTopping side = promptSide();
         pizza.addIncludedToppings(side);
-        orderDetails.append(", ").append(side.getDescription());
-        System.out.printf("%s%n", orderDetails);
 
 
         if (promptYesNo("confirm order")) {
@@ -185,6 +178,64 @@ public class CustomerUI {
         } else {
             System.out.println("order canceled.");
         }
+    }
+
+    private static void addSaucesScreen(Pizza pizza) {
+        SauceType[] sauces = {
+                SauceType.MARINARA,
+                SauceType.ALFREDO,
+                SauceType.PESTO,
+                SauceType.BBQ,
+                SauceType.BUFFALO,
+                SauceType.OLIVE_OIL,
+        };
+
+        boolean done = false;
+        do {
+            System.out.printf("\n--ADD%s sauces.%s%n", ORANGE, RESET);
+            for (int i = 0; i < sauces.length; i++) {
+                SauceType currentSauce = sauces[i];
+                boolean isAdded = pizza.hasSauce(currentSauce);
+                String sign = (isAdded) ? MINUS : PLUS;
+                System.out.printf("(%d) %s %s%n", i + 1, sign, currentSauce);
+            }
+
+            System.out.println("(0) Next ->");
+            System.out.printf("""
+                    ENTER 1-6 to add(%s) or remove(%s)
+                    option:\s""", PLUS, MINUS);
+
+            String sauceInput = promptText();
+
+            if (sauceInput.equals("0")) {
+                done = true;
+
+            } else {
+                SauceType selectedSauce = switch (sauceInput) {
+                    case "1" -> sauces[0];
+                    case "2" -> sauces[1];
+                    case "3" -> sauces[2];
+                    case "4" -> sauces[3];
+                    case "5" -> sauces[4];
+                    case "6" -> sauces[5];
+                    default -> null;
+                };
+
+                if (selectedSauce != null) {
+                    SauceType selected = selectedSauce;
+                    if (pizza.hasSauce(selected)) {
+                        pizza.removeSauce(selected);
+                        System.out.printf("%s REMOVED%n%n", selected.toString());
+                    } else {
+                        pizza.addSauce(selected);
+                        System.out.printf("%s ADDED%n%n", selected.toString());
+                    }
+                } else {
+                    System.out.println("Option doesn't exist.");
+                }
+            }
+        } while (!done);
+
     }
 
     public static void displayCheckoutScreen() {
@@ -208,12 +259,17 @@ public class CustomerUI {
         return text.trim();
     }
 
-    public static CrustType promptCrust() {
+    public static CrustType promptCrust(StringBuilder pieDetails) {
         boolean valid = false;
         CrustType crust = null;
 
-        while (!valid) {
-            System.out.print("--CHOOSE crust. (1) Thin - (2) Regular - (3) Thick - (4) Cauliflower\noption: ");
+        do {
+            System.out.printf("""
+                    --CHOOSE%s crust.%s
+                    (1) Thin,  (2) Regular
+                    (3) Thick, (4) Cauliflower
+                    
+                    option:\s""", ORANGE, RESET);
             String crustInput = promptText();
 
             switch (crustInput) {
@@ -221,41 +277,52 @@ public class CustomerUI {
                 case "2" -> crust = CrustType.REGULAR;
                 case "3" -> crust = CrustType.THICK;
                 case "4" -> crust = CrustType.CAULIFLOWER;
-            }
-            ;
+            };
 
             if (crust != null) {
+                pieDetails.append("\n").append(PLUS).append(crust);
+                System.out.printf("%s%n", pieDetails);
                 valid = true;
-            } else {
-                System.err.println("Invalid option. ENTER 1-4");
-            }
-        }
 
+            } else {
+                System.out.println("Invalid option. ENTER 1-4\n");
+            }
+        } while (!valid);
 
         return crust;
     }
 
-    public static Size promptSize() {
+    public static Size promptSize(StringBuilder pieDetails) {
         boolean valid = false;
         Size size = null;
 
-        while (!valid) {
-            System.out.print("--CHOOSE pie size. (1) 8\" - (2) 12\" - (3) 16\"\noption: ");
+         do {
+            System.out.printf("""
+                    --CHOOSE%s pie size.%s
+                    (1) 8"
+                    (2) 12"
+                    (3) 16"
+                    
+                    option:\s""", ORANGE, RESET);
+
             String sizeInput = promptText();
 
             switch (sizeInput) {
                 case "1" -> size = Size.SMALL;
                 case "2" -> size = Size.MEDIUM;
                 case "3" -> size = Size.LARGE;
-            }
-            ;
+            };
 
             if (size != null) {
+                pieDetails.append(", ").append(size.getPieSize());
+                System.out.printf("%s%n", pieDetails);
                 valid = true;
+
             } else {
-                System.err.println("Invalid option. ENTER 1-3");
+                System.out.println("Invalid option. ENTER 1-3\n");
             }
-        }
+        } while (!valid);
+
         return size;
     }
 
@@ -263,7 +330,7 @@ public class CustomerUI {
         boolean valid = false;
         boolean answer = false;
 
-        while (!valid) {
+        do {
             System.out.printf("%s (y/n): ", message);
             String input = promptText().toLowerCase();
 
@@ -272,78 +339,78 @@ public class CustomerUI {
                 valid = true;
 
             } else if (input.equals("n") || input.equals("no")) {
-                answer = false;
                 valid = true;
 
             } else {
-                System.err.println("Invalid option. Enter y or n.");
+                System.err.println("Invalid option. Enter y or n.\n");
             }
-        }
+        } while (!valid);
+
         return answer;
     }
 
-    public static Sauce promptSauce() {
-        boolean valid = false;
-        SauceType sauceType = null;
+    public static void addRegularToppingScreen(Pizza pizza) {
+        RegularType[] toppings = {
+                RegularType.ONIONS,
+                RegularType.MUSHROOMS,
+                RegularType.BELL_PEPPERS,
+                RegularType.OLIVES,
+                RegularType.TOMATOES,
+                RegularType.SPINACH,
+                RegularType.BASIL,
+                RegularType.PINEAPPLE,
+                RegularType.ANCHOVIES,
+        };
 
-        while (!valid) {
-            System.out.print("--CHOOSE sauce. (1) Marinara - (2) Alfredo - (3) Pesto - (4) BBQ - (5) Buffalo  - (6) Olive Oil ");
-            String sauceInput = promptText();
-
-            switch (sauceInput) {
-                case "1" -> sauceType = SauceType.MARINARA;
-                case "2" -> sauceType = SauceType.ALFREDO;
-                case "3" -> sauceType = SauceType.PESTO;
-                case "4" -> sauceType = SauceType.BBQ;
-                case "5" -> sauceType = SauceType.BUFFALO;
-                case "6" -> sauceType = SauceType.OLIVE_OIL;
-                default -> System.out.println("Option doesn't exist");
+        boolean done = false;
+        do {
+            System.out.println("\n--ADD regular topping.");
+            for (int i = 0; i < toppings.length; i++) {
+                RegularType currentTopping = toppings[i];
+                boolean isAdded = pizza.hasRegularTopping(currentTopping);
+                String sign = (isAdded) ? MINUS : PLUS;
+                System.out.printf("(%d) %s %s%n", i + 1, sign, currentTopping);
             }
 
-            if (sauceType != null) {
-                valid = true;
-            } else {
-                System.err.println("Option doesn't exist. ENTER 1-6");
-            }
-        }
+            System.out.println("(0) Next ->");
+            System.out.printf("""
+                    ENTER 1-10 to add(%s) or remove(%s)
+                    option:\s""", PLUS, MINUS);
 
-        Sauce selectedSauce = new Sauce(sauceType);
-        return selectedSauce;
-    }
-
-    public static RegularTopping promptRegularTopping() {
-        boolean valid = false;
-        RegularType regularType = null;
-
-        while (!valid) {
-            System.out.print("""
-                    CHOOSE regular topping. (1) Onions  (2) Mushrooms (3) Bell Peppers (4) Olives (5) Tomatoes
-                                                (6) Spinach  (7) Basil  (8) Pineapple  (9) Anchovies
-                    """);
             String regToppingInput = promptText();
 
-            switch (regToppingInput) {
-                case "1" -> regularType = RegularType.ONIONS;
-                case "2" -> regularType = RegularType.MUSHROOMS;
-                case "3" -> regularType = RegularType.BELL_PEPPERS;
-                case "4" -> regularType = RegularType.OLIVES;
-                case "5" -> regularType = RegularType.TOMATOES;
-                case "6" -> regularType = RegularType.SPINACH;
-                case "7" -> regularType = RegularType.BASIL;
-                case "8" -> regularType = RegularType.PINEAPPLE;
-                case "9" -> regularType = RegularType.ANCHOVIES;
-                default -> System.out.println("Option doesn't exist");
-            }
+            if (regToppingInput.equals("0")) {
+                done = true;
 
-            if (regularType != null) {
-                valid = true;
             } else {
-                System.err.println("Option doesn't exist. ENTER 1-9");
-            }
-        }
+                RegularType selectedType = switch (regToppingInput) {
+                    case "1" -> toppings[0];
+                    case "2" -> toppings[1];
+                    case "3" -> toppings[2];
+                    case "4" -> toppings[3];
+                    case "5" -> toppings[4];
+                    case "6" -> toppings[5];
+                    case "7" -> toppings[6];
+                    case "8" -> toppings[7];
+                    case "9" -> toppings[8];
+                    default -> null;
+                };
 
-        RegularTopping selectedRegType = new RegularTopping(regularType);
-        return selectedRegType;
+                if (selectedType != null) {
+                    RegularType selected = selectedType;
+                    if (pizza.hasRegularTopping(selected)) {
+                        pizza.removeRegularTopping(selected);
+                        System.out.printf("%s REMOVED%n%n", selected.toString());
+                    } else {
+                        pizza.addRegularTopping(selected);
+
+                        System.out.printf("%s ADDED%n%n", selected.toString());
+                    }
+                } else {
+                    System.out.println("Invalid option.");
+                }
+            }
+        } while (!done);
     }
 
     public static Cheese promptCheese(Size size) {
