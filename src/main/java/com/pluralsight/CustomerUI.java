@@ -62,7 +62,7 @@ public class CustomerUI {
                 case "1" -> addPizzaMenu();
                 case "2" -> addDrinkMenu();
                 case "3" -> addGarlicKnotsMenu();
-                case "4" -> displayCheckoutScreen();
+                case "4" -> exit = displayCheckoutScreen();
                 case "0" -> {
                     ORDER.cancelOrder();
                     exit = true;
@@ -624,13 +624,13 @@ public class CustomerUI {
     }
     //endregion
 
-    public static void displayCheckoutScreen() {
+    public static boolean displayCheckoutScreen() {
         if (!ORDER.hasRequiredItems()) {
             System.out.printf("ADD a %spizza.%s, %sdrink.%s or %sgarlic knot.%s before checkout!%n%n",
                     ORANGE, RESET,
                     ORANGE, RESET,
                     ORANGE, RESET);
-            return;
+            return false;
         }
         System.out.println("==* C H E C K O U T*==");
         LocalDateTime orderTime = LocalDateTime.now();
@@ -641,8 +641,12 @@ public class CustomerUI {
         if (promptYesNo("checkout")) {
             TransactionFileManager.saveOrderToReceipt(orderTime, orderDetails);
             System.out.printf("ORDER %ssaved.%s%n%n", ORANGE, RESET);
-            ORDER.getOrderedItems().clear();
+        } else {
+            System.out.println("Order canceled.");
         }
+
+        ORDER.getOrderedItems().clear();
+        return true;
     }
 
     public static void displayCurrentOrder() {
