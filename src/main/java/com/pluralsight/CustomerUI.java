@@ -31,14 +31,13 @@ public class CustomerUI {
                 ║                                                      ║
                 ║               " In %scrust.%s We %strust.%s "                ║
                 ╚══════════════════════════════════════════════════════╝
-
+                
                             =* press ENTER to continue *=
                 """.formatted(ORANGE, RESET, ORANGE, RESET);
         System.out.println(banner);
         scanner.nextLine();
         displayHomeScreen();
     }
-
 
 
     public static void displayHomeScreen() {
@@ -100,24 +99,24 @@ public class CustomerUI {
 
     public static void addGarlicKnotsMenu() {
         GarlicKnot garlicKnot = new GarlicKnot();
-        System.out.printf("%s%s - $%.2f added!%n%n",PLUS, garlicKnot.getDescription(), garlicKnot.getPrice());
+        System.out.printf("%s%s - $%.2f added!%n%n", PLUS, garlicKnot.getDescription(), garlicKnot.getPrice());
         ORDER.addItem(garlicKnot);
     }
 
     public static void addDrinkMenu() {
-        String drinkMenuString ="""
-        
-        order drink.
-        ####-----------------------------------###
-        ----    flavors.  |   price.  |  sizes.  |
-        |D | -------------| --------- | -------- |
-        |R |  Sprite      |   $2.00   |  Small   |
-        |I |              |           |          |
-        |N |  Coke        |   $2.50   |  Medium  |
-        |K |              |           |          |
-        ----  Ginger Ale  |   $3.00   |  Large   |
-        |----------------------------------------|
-        ###------------------------------------###""";
+        String drinkMenuString = """
+                
+                order drink.
+                ####-----------------------------------###
+                ----    flavors.  |   price.  |  sizes.  |
+                |D | -------------| --------- | -------- |
+                |R |  Sprite      |   $2.00   |  Small   |
+                |I |              |           |          |
+                |N |  Coke        |   $2.50   |  Medium  |
+                |K |              |           |          |
+                ----  Ginger Ale  |   $3.00   |  Large   |
+                |----------------------------------------|
+                ###------------------------------------###""";
 
         String[] keywordsToColor = {"flavors.", "price.", "sizes.", "order drink.",
                 "D ", "R ", "I ", "N ", "K "
@@ -143,7 +142,7 @@ public class CustomerUI {
 
             String flavorInput = promptText();
 
-            DrinkFlavor flavor = switch (flavorInput){
+            DrinkFlavor flavor = switch (flavorInput) {
                 case "1" -> DrinkFlavor.SPRITE;
                 case "2" -> DrinkFlavor.COKE;
                 case "3" -> DrinkFlavor.GINGER_ALE;
@@ -158,7 +157,7 @@ public class CustomerUI {
                 System.out.println("\nOption doesn't exist. ENTER 1-3");
             }
 
-        } while(!validFlavor);
+        } while (!validFlavor);
 
         boolean validSize = false;
         Size drinkSize = null;
@@ -173,7 +172,7 @@ public class CustomerUI {
 
             String sizeInput = promptText();
 
-            Size size = switch (sizeInput){
+            Size size = switch (sizeInput) {
                 case "1" -> Size.SMALL;
                 case "2" -> Size.MEDIUM;
                 case "3" -> Size.LARGE;
@@ -187,19 +186,20 @@ public class CustomerUI {
                 System.out.println("\nOption doesn't exist. ENTER 1-3");
             }
 
-        } while(!validSize);
+        } while (!validSize);
 
         Drink drink = new Drink(drinkFlavor, drinkSize);
         ORDER.addItem(drink);
 
-        System.out.printf("%s%s - $%.2f added!%n%n",PLUS, drink.getDescription(), drink.getPrice());
+        System.out.printf("%s%s - $%.2f added!%n%n", PLUS, drink.getDescription(), drink.getPrice());
     }
 
     public static void addPizzaMenu() {
+
+
         StringBuilder pieDetails = new StringBuilder();
         //@done: Add colored accents to headings
         String menu = """
-                
                 order pizza.
                 ####---------------------------------------------------------------------------------------------------###
                 ----     crust.    |    pie size.   |   sauces.  |    regular toppings.    |       premium toppings.     |
@@ -229,16 +229,43 @@ public class CustomerUI {
         }
         System.out.println(menu);
 
+        Pizza pizza = null;
+        boolean validPizza = false;
 
-        CrustType crust = promptCrust(pieDetails);
-        Size size = promptPieSize(pieDetails);
+        do {
+            System.out.print("""
+                    \t==* CHOOSE YOUR PIZZA *==
+                    \t1) Build your own
+                    \t2) Margherita (12")
+                    \t3) Veggie (8")
+                    \t0) <-Cancel
+                    
+                    ENTER option:\s""");
 
-        boolean isStuffCrust = promptYesNo("stuffed crust?");
-        if (isStuffCrust) {
-            pieDetails.append(" (stuffed)");
-        }
+            String pizzaChoice = promptText();
 
-        Pizza pizza = new Pizza(crust, size, isStuffCrust);
+            switch (pizzaChoice) {
+                case "0" -> {
+                    return;
+                }
+                case "1" -> {
+                    CrustType crust = promptCrust(pieDetails);
+                    Size size = promptPieSize(pieDetails);
+                    boolean isStuffCrust = promptYesNo("stuffed crust?");
+                    pizza = new Pizza(crust, size, isStuffCrust);
+                }
+                case "2" -> pizza = createMargherita();
+                case "3" -> pizza = createVeggie();
+                default -> System.out.println("Option doesn't exist. ENTER 0-3.");
+            }
+
+            if (pizza != null) {
+                validPizza = true;
+            }
+
+        } while (!validPizza);
+
+
         ORDER.addItem(pizza);
 
         addSaucesScreen(pizza);
@@ -254,7 +281,7 @@ public class CustomerUI {
         if (promptYesNo("Add this pizza to your order?")) {
             System.out.printf("Pizza added! %sConfirm%s at checkout.%n%n", GREEN, RESET);
         } else {
-            System.out.println("Pizza canceled; it wasn't added to your order.");
+            System.out.println("Pizza canceled...");
             ORDER.removeOrder();
         }
     }
@@ -560,8 +587,8 @@ public class CustomerUI {
 
             System.out.println("(0) Next ->\n");
             System.out.printf("""
-                ENTER 1-6 to add(%s) or remove(%s)
-                option:\s""", PLUS, MINUS);
+                    ENTER 1-6 to add(%s) or remove(%s)
+                    option:\s""", PLUS, MINUS);
 
             String meatInput = promptText();
 
@@ -696,4 +723,33 @@ public class CustomerUI {
 
         System.out.printf("%nTOTAL: $%.2f%n%n", ORDER.getOrderTotal());
     }
+
+    //region BONUS
+    private static Pizza createMargherita() {
+        Pizza pizza = new Pizza(CrustType.REGULAR, Size.MEDIUM, false);
+
+        pizza.addIncludedTopping(new Sauce(SauceType.MARINARA));
+        pizza.addIncludedTopping(new Sauce(SauceType.OLIVE_OIL));
+        pizza.addIncludedTopping(new RegularTopping(RegularType.TOMATOES));
+        pizza.addIncludedTopping(new RegularTopping(RegularType.BASIL));
+        pizza.addPremiumTopping(
+                new Cheese(CheeseType.MOZZARELLA, false, pizza.getSize()));
+
+        return pizza;
+    }
+
+    private static Pizza createVeggie() {
+        Pizza pizza = new Pizza(CrustType.REGULAR, Size.SMALL, false);
+
+        pizza.addIncludedTopping(new Sauce(SauceType.MARINARA));
+        pizza.addIncludedTopping(new RegularTopping(RegularType.BELL_PEPPERS));
+        pizza.addIncludedTopping(new RegularTopping(RegularType.SPINACH));
+        pizza.addIncludedTopping(new RegularTopping(RegularType.OLIVES));
+        pizza.addIncludedTopping(new RegularTopping(RegularType.ONIONS));
+        pizza.addPremiumTopping(
+                new Cheese(CheeseType.MOZZARELLA, false, pizza.getSize()));
+
+        return pizza;
+    }
+    //endregion
 }
