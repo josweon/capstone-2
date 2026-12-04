@@ -2,7 +2,7 @@ package com.pluralsight;
 
 import com.pluralsight.enums.Size;
 
-public abstract class PremiumTopping <T extends Enum<T>> implements Consumable{
+public abstract class PremiumTopping<T extends Enum<T>> implements Consumable {
     private final T premiumType;
     private boolean extra;
     private final Size size;
@@ -13,19 +13,20 @@ public abstract class PremiumTopping <T extends Enum<T>> implements Consumable{
         this.size = size;
     }
 
-    public T getPremiumType(){
+    public T getPremiumType() {
         return premiumType;
     }
-    public boolean isExtra(){
+
+    public boolean isExtra() {
         return this.extra;
     }
 
-    public Size getSize(){
+    public Size getSize() {
         return this.size;
     }
 
     @Override
-    public String getDescription(){
+    public String getDescription() {
         String description = this.premiumType.toString();
         return description;
     }

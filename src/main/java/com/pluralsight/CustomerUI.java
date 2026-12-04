@@ -259,7 +259,7 @@ public class CustomerUI {
     public static void addGarlicKnotsMenu() {
         GarlicKnot garlicKnot = new GarlicKnot();
         System.out.printf("%s%s - $%.2f added!%n%n", PLUS, garlicKnot.getDescription(), garlicKnot.getPrice());
-        ORDER.addItem(garlicKnot);
+        ORDER.addOrder(garlicKnot);
     }
 
     public static void addDrinkMenu() {
@@ -348,7 +348,7 @@ public class CustomerUI {
         } while (!validSize);
 
         Drink drink = new Drink(drinkFlavor, drinkSize);
-        ORDER.addItem(drink);
+        ORDER.addOrder(drink);
 
         System.out.printf("%s%s - $%.2f added!%n%n", PLUS, drink.getDescription(), drink.getPrice());
     }
@@ -392,7 +392,7 @@ public class CustomerUI {
             }
 
         } while (!validPizza);
-        ORDER.addItem(pizza);
+        ORDER.addOrder(pizza);
 
         addSaucesScreen(pizza);
         addRegularToppingScreen(pizza);

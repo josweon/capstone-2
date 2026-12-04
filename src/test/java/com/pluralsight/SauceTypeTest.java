@@ -11,7 +11,7 @@ class SauceTypeTest {
     void testToString() {
         SauceType testSauceType = SauceType.ALFREDO;
 
-        String expected = "Alfredo";
+        String expected = "Alfredo sauce";
         String actual = testSauceType.toString();
 
         assertEquals(expected, actual);

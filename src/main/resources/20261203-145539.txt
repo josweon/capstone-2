@@ -1,0 +1,11 @@
+ ###--------- JOE'S PIZZA ---------###
+              ORDER #5539
+ -------------------------------------
++ Thin Crust Pizza (8")           $9.55  
+	Stuffed crust
+	Marinara sauce
+	Onions
+	EXTRA Mozzarella cheese
++ Garlic Knots                    $1.50  
+ -------------------------------------
+TOTAL                             $11.05 

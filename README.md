@@ -48,35 +48,47 @@ classDiagram
 
     class CustomerUI {
         -Order ORDER
+        -Scanner SCANNER
         +main(args) void
         +displayHomeScreen() void
         +displayOrderScreen() void
+        +addPizzaMenu() void
+        -createMargherita() Pizza
+        -createVeggie() Pizza
     }
 
     class Order {
         -ArrayList~Consumable~ orderedItems
-        +addItem(item) void
-        +getOrderTotal() double
+        +getOrderedItems() ArrayList
         +hasRequiredItems() boolean
-        +checkout(orderTime) String
+        +getOrderTotal() double
+        +addOrder(item) void
+        +removeOrder() void
         +cancelOrder() void
+        +checkout(orderTime) String
     }
 
     class Pizza {
         -ArrayList~IncludedTopping~ includedToppings
         -ArrayList~PremiumTopping~ premiumToppings
+        -boolean isStuffCrust
         -CrustType crust
         -Size size
-        -boolean isStuffCrust
         +addIncludedTopping(topping) void
+        +removeIncludedType(type) void
+        +hasIncludedType(type) boolean
         +addPremiumTopping(topping) void
+        +removePremiumType(type) void
+        +hasPremiumType(type) boolean
         +getDetails() String
         +getPrice() double
     }
 
     class Drink {
-        -DrinkFlavor flavor
         -Size size
+        -DrinkFlavor flavor
+        +getFlavor() DrinkFlavor
+        +getSize() String
         +getDescription() String
         +getPrice() double
     }
@@ -101,14 +113,18 @@ classDiagram
         -Size size
         +getPremiumType() T
         +isExtra() boolean
+        +getSize() Size
         +getDescription() String
-        +getPrice() double*
     }
 
     class RegularTopping
     class Sauce
-    class Cheese
-    class Meat
+    class Cheese {
+        +getPrice() double
+    }
+    class Meat {
+        +getPrice() double
+    }
 
     class TransactionFileManager {
         +saveOrderToReceipt(time, orderDetails) void
@@ -186,19 +202,23 @@ classDiagram
     Consumable <|.. IncludedTopping
     Consumable <|.. PremiumTopping
 
-    IncludedTopping <|-- RegularTopping : RegularType
-    IncludedTopping <|-- Sauce : SauceType
-    PremiumTopping <|-- Cheese : CheeseType
-    PremiumTopping <|-- Meat : MeatType
+    IncludedTopping <|-- RegularTopping
+    IncludedTopping <|-- Sauce
+    PremiumTopping <|-- Cheese
+    PremiumTopping <|-- Meat
 
-    Order "1" --> "0..*" Consumable : orderedItems
-    Pizza "1" --> "0..*" IncludedTopping : includedToppings
-    Pizza "1" --> "0..*" PremiumTopping : premiumToppings
+    Order "1" o-- "0..*" Consumable : orderedItems
+    Pizza "1" o-- "0..*" IncludedTopping : includedToppings
+    Pizza "1" o-- "0..*" PremiumTopping : premiumToppings
 
     Pizza --> CrustType
     Pizza --> Size
     Drink --> DrinkFlavor
     Drink --> Size
+    RegularTopping --> RegularType
+    Sauce --> SauceType
+    Cheese --> CheeseType
+    Meat --> MeatType
     PremiumTopping --> Size
 
     CustomerUI --> Order : uses

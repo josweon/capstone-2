@@ -1,0 +1,13 @@
+ ###--------- JOE'S PIZZA ---------###
+              ORDER #3323
+ -------------------------------------
++ Regular Crust Pizza (12")       $14.10 
+	Stuffed crust
+	Pesto sauce
+	Mushrooms
+	EXTRA Parmesan cheese
++ Sprite (Medium)                 $2.50  
++ Garlic Knots                    $1.50  
++ Garlic Knots                    $1.50  
+ -------------------------------------
+TOTAL                             $19.60 

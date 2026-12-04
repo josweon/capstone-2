@@ -1,0 +1,14 @@
+ ###--------- JOE'S PIZZA ---------###
+              ORDER #1657
+ -------------------------------------
++ Regular Crust Pizza (8")        $11.05 
+	Stuffed crust
+	Marinara sauce
+	Alfredo sauce
+	Onions
+	Mushrooms
+	Red Pepper
+	EXTRA Parmesan cheese
+	EXTRA Pepperoni
+ -------------------------------------
+TOTAL                             $11.05 

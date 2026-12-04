@@ -9,17 +9,17 @@ import java.time.format.DateTimeFormatter;
 public class TransactionFileManager {
     private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
 
-    public static void saveOrderToReceipt(LocalDateTime time, String orderDetails){
+    public static void saveOrderToReceipt(LocalDateTime time, String orderDetails) {
         String formattedDate = time.format(formatter);
 
         String filePath = String.format("src/main/resources/%s.txt", formattedDate);
 
         try {
-            BufferedWriter bufWritter = new BufferedWriter(new FileWriter(filePath));
+            BufferedWriter bufWriter = new BufferedWriter(new FileWriter(filePath));
             String receipt = orderDetails;
-            bufWritter.write(receipt);
+            bufWriter.write(receipt);
 
-            bufWritter.close();
+            bufWriter.close();
 
         } catch (IOException ioe) {
             System.out.println("Invalid input: " + ioe.getMessage());

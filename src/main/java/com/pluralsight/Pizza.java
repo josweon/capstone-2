@@ -22,19 +22,10 @@ public class Pizza implements Consumable {
         this.crust = crust;
     }
 
-    // wrapper method to avoid adding duplicate toppings to pizza
-    public <T extends Enum<T>> void removeIncludedType(T incType) {
-        int toppingCount = this.includedToppings.size();
-        for(int i = toppingCount - 1; i >= 0; i--){
-            if(this.includedToppings.get(i).getIncludedType().equals(incType)){
-                this.includedToppings.remove(i);
-            }
-        }
-    }
-
-    public <T extends Enum<T>> boolean hasIncludedType(T incType){
-        for (IncludedTopping<?> topping : this.includedToppings){
-            if(topping.getIncludedType().equals(incType)){
+    //region Wrappers
+    public <T extends Enum<T>> boolean hasIncludedType(T incType) {
+        for (IncludedTopping<?> topping : this.includedToppings) {
+            if (topping.getIncludedType().equals(incType)) {
                 return true;
             }
         }
@@ -42,23 +33,23 @@ public class Pizza implements Consumable {
     }
 
     public <T extends Enum<T>> void addIncludedTopping(IncludedTopping<T> topping) {
-        if(!hasIncludedType(topping.getIncludedType())) {
+        if (!hasIncludedType(topping.getIncludedType())) {
             this.includedToppings.add(topping);
         }
     }
 
-    public <T extends Enum<T>> void removePremiumType(T incType) {
-        int toppingCount = this.premiumToppings.size();
-        for(int i = toppingCount - 1; i >= 0; i--){
-            if(this.premiumToppings.get(i).getPremiumType().equals(incType)){
-                this.premiumToppings.remove(i);
+    public <T extends Enum<T>> void removeIncludedType(T incType) {
+        int toppingCount = this.includedToppings.size();
+        for (int i = toppingCount - 1; i >= 0; i--) {
+            if (this.includedToppings.get(i).getIncludedType().equals(incType)) {
+                this.includedToppings.remove(i);
             }
         }
     }
 
-    public <T extends Enum<T>> boolean hasPremiumType(T preType){
-        for (PremiumTopping<?> topping : this.premiumToppings){
-            if(topping.getPremiumType().equals(preType)){
+    public <T extends Enum<T>> boolean hasPremiumType(T preType) {
+        for (PremiumTopping<?> topping : this.premiumToppings) {
+            if (topping.getPremiumType().equals(preType)) {
                 return true;
             }
         }
@@ -66,28 +57,23 @@ public class Pizza implements Consumable {
     }
 
     public <T extends Enum<T>> void addPremiumTopping(PremiumTopping<T> premiumTopping) {
-        if(!hasPremiumType(premiumTopping.getPremiumType())) {
+        if (!hasPremiumType(premiumTopping.getPremiumType())) {
             this.premiumToppings.add(premiumTopping);
         }
     }
 
-    public double getToppingsPrice() {
-        //double totalPrice = toppings.stream().mapToDouble(Topping::getPrice).sum();
-        double totalPrice = 0;
-        for (PremiumTopping<?> p : this.premiumToppings) {
-            totalPrice += p.getPrice();
+    public <T extends Enum<T>> void removePremiumType(T incType) {
+        int toppingCount = this.premiumToppings.size();
+        for (int i = toppingCount - 1; i >= 0; i--) {
+            if (this.premiumToppings.get(i).getPremiumType().equals(incType)) {
+                this.premiumToppings.remove(i);
+            }
         }
-
-        return totalPrice;
     }
+    //endregion
 
     public Size getSize() {
         return this.size;
-    }
-
-    public String getSizeString() {
-        String pieSize = this.size.getPieSize();
-        return pieSize;
     }
 
     @Override
@@ -95,7 +81,6 @@ public class Pizza implements Consumable {
         String pieDetails = String.format("%s Crust Pizza (%s)",
                 this.crust.toString(),
                 this.size.getPieSize());
-
         return pieDetails;
     }
 
@@ -105,7 +90,6 @@ public class Pizza implements Consumable {
         if (isStuffCrust) {
             stringBuilder.append("\tStuffed crust\n");
         }
-
         for (IncludedTopping<?> s : this.includedToppings) {
             stringBuilder.append("\t").append(s.getDescription()).append("\n");
         }
@@ -118,8 +102,15 @@ public class Pizza implements Consumable {
                 stringBuilder.append("\t").append(p.getDescription()).append("\n");
             }
         }
-
         return stringBuilder.toString();
+    }
+
+    public double getToppingsPrice() {
+        double totalPrice = 0;
+        for (PremiumTopping<?> p : this.premiumToppings) {
+            totalPrice += p.getPrice();
+        }
+        return totalPrice;
     }
 
     public double getPiePrice() {
@@ -130,16 +121,13 @@ public class Pizza implements Consumable {
             case MEDIUM -> MEDIUM_PIE_PRICE;
             case LARGE -> LARGE_PIE_PRICE;
         };
-
         return price;
     }
 
     @Override
     public double getPrice() {
         double total = 0;
-
         total += getPiePrice() + getToppingsPrice();
-
         return total;
     }
 }

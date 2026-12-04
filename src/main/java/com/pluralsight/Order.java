@@ -11,8 +11,15 @@ public class Order {
         return orderedItems;
     }
 
-    public void addItem(Consumable item) {
-        this.orderedItems.add(item);
+    public boolean hasRequiredItems() {
+        for (Consumable item : orderedItems) {
+            if (item instanceof Pizza) {
+                return true;
+            } else if (item instanceof Drink || item instanceof GarlicKnot) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public double getOrderTotal() {
@@ -23,17 +30,6 @@ public class Order {
         }
 
         return price;
-    }
-
-    public boolean hasRequiredItems() {
-        for (Consumable item : orderedItems) {
-            if (item instanceof Pizza) {
-                return true;
-            } else if (item instanceof Drink || item instanceof GarlicKnot) {
-                return true;
-            }
-        }
-        return false;
     }
 
     public String checkout(LocalDateTime orderTime) {
@@ -71,6 +67,10 @@ public class Order {
 
     public void cancelOrder() {
         this.orderedItems.clear();
+    }
+
+    public void addOrder(Consumable item) {
+        this.orderedItems.add(item);
     }
 
     public void removeOrder() {

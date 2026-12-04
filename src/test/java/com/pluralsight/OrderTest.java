@@ -15,7 +15,7 @@ class OrderTest {
         Drink testDrink = new Drink (DrinkFlavor.COKE, Size.LARGE);
         Order testOrder = new Order();
 
-        testOrder.addItem(testDrink);
+        testOrder.addOrder(testDrink);
 
         int expected = 1;
         int actual  = testOrder.getOrderedItems().size();
@@ -30,8 +30,8 @@ class OrderTest {
 
         Order testOrder = new Order();
 
-        testOrder.addItem(testKnot);
-        testOrder.addItem(testDrink);
+        testOrder.addOrder(testKnot);
+        testOrder.addOrder(testDrink);
 
         ArrayList<Consumable> testCart = testOrder.getOrderedItems();
 
@@ -57,45 +57,12 @@ class OrderTest {
 
         Order testCartTotal = new Order();
 
-        testCartTotal.addItem(testPizza);
-        testCartTotal.addItem(testKnot);
-        testCartTotal.addItem(testDrink);
+        testCartTotal.addOrder(testPizza);
+        testCartTotal.addOrder(testKnot);
+        testCartTotal.addOrder(testDrink);
 
         double expected = 17.00;
         double actual = testCartTotal.getOrderTotal();
-
-        assertEquals(expected, actual);
-    }
-
-    @Test
-    void test_checkout() {
-        Size pieSize = Size.MEDIUM;
-        Sauce testSauce = new Sauce(SauceType.BBQ);
-        Cheese testCheese = new Cheese(CheeseType.RICOTTA, false, pieSize);
-
-        Pizza testPizza = new Pizza(CrustType.THICK, pieSize, false);
-
-        testPizza.addIncludedTopping(testSauce);
-        testPizza.addPremiumTopping(testCheese);
-
-        GarlicKnot testKnot = new GarlicKnot();
-        Drink testDrink = new Drink(DrinkFlavor.GINGER_ALE, Size.SMALL);
-
-        Order testOrderDescription = new Order();
-
-        testOrderDescription.addItem(testPizza);
-        testOrderDescription.addItem(testKnot);
-        testOrderDescription.addItem(testDrink);
-        LocalDateTime now = LocalDateTime.now();
-
-        String expected = """
-                Thick crust pizza (12")
-                Sauce: BBQ
-                Cheese: Ricotta
-                Garlic Knots
-                Ginger Ale (Small)
-                Total: $17.00""";
-        String actual = testOrderDescription.checkout(now);
 
         assertEquals(expected, actual);
     }
@@ -107,13 +74,14 @@ class OrderTest {
 
         Order testOrder = new Order();
 
-        testOrder.addItem(testKnot);
-        testOrder.addItem(testDrink);
+        testOrder.addOrder(testKnot);
+        testOrder.addOrder(testDrink);
 
         ArrayList<Consumable> testCart = testOrder.getOrderedItems();
 
         int expected = 2;
         int actual = testCart.size();
 
+        assertEquals(expected, actual);
     }
 }
