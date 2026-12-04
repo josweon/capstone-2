@@ -25,6 +25,17 @@ public class Order {
         return price;
     }
 
+    public boolean hasRequiredItems() {
+        for (Consumable item : orderedItems) {
+            if (item instanceof Pizza) {
+                return true;
+            } else if (item instanceof Drink || item instanceof GarlicKnot) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public String checkout(LocalDateTime orderTime) {
         DateTimeFormatter orderNumberFormat = DateTimeFormatter.ofPattern("mmss");
         String formattedDate = orderTime.format(orderNumberFormat);

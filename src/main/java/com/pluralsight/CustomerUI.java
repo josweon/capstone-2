@@ -54,6 +54,7 @@ public class CustomerUI {
 
         boolean exit = false;
         do {
+            displayCurrentOrder();
             System.out.print(menu);
             String option = promptText().toLowerCase();
 
@@ -62,7 +63,10 @@ public class CustomerUI {
                 case "2" -> addDrinkMenu();
                 case "3" -> addGarlicKnotsMenu();
                 case "4" -> displayCheckoutScreen();
-                case "0" -> exit = true;
+                case "0" -> {
+                    ORDER.cancelOrder();
+                    exit = true;
+                }
 
                 default -> System.out.println("Invalid Option");
             }
@@ -71,7 +75,9 @@ public class CustomerUI {
     }
 
     public static void addGarlicKnotsMenu() {
-        ORDER.addItem(new GarlicKnot());
+        GarlicKnot garlicKnot = new GarlicKnot();
+        System.out.printf("%s%s - $%.2f added!%n%n",PLUS, garlicKnot.getDescription(), garlicKnot.getPrice());
+        ORDER.addItem(garlicKnot);
     }
 
     public static void addDrinkMenu() {
@@ -162,7 +168,7 @@ public class CustomerUI {
         Drink drink = new Drink(drinkFlavor, drinkSize);
         ORDER.addItem(drink);
 
-        System.out.printf("%s%s - %.2f added!%n%n",PLUS, drink.getDescription(), drink.getPrice());
+        System.out.printf("%s%s - $%.2f added!%n%n",PLUS, drink.getDescription(), drink.getPrice());
     }
 
     public static void addPizzaMenu() {
@@ -619,18 +625,47 @@ public class CustomerUI {
     //endregion
 
     public static void displayCheckoutScreen() {
+        if (!ORDER.hasRequiredItems()) {
+            System.out.printf("ADD a %spizza.%s, %sdrink.%s or %sgarlic knot.%s before checkout!%n%n",
+                    ORANGE, RESET,
+                    ORANGE, RESET,
+                    ORANGE, RESET);
+            return;
+        }
         System.out.println("==* C H E C K O U T*==");
-        System.out.println("\n");
         LocalDateTime orderTime = LocalDateTime.now();
         String orderDetails = ORDER.checkout(orderTime);
 
         System.out.println(orderDetails);
-        System.out.print("checkout?(y/n): ");
-        String checkout = promptText();
 
-        if (checkout.contains("y")) {
+        if (promptYesNo("checkout")) {
             TransactionFileManager.saveOrderToReceipt(orderTime, orderDetails);
-            System.out.println("success");
+            System.out.printf("ORDER %ssaved.%s%n%n", ORANGE, RESET);
+            ORDER.getOrderedItems().clear();
         }
+    }
+
+    public static void displayCurrentOrder() {
+        System.out.printf("\n%scurrent order.%s%n", ORANGE, RESET);
+
+        if (ORDER.getOrderedItems().isEmpty()) {
+            System.out.println("(empty)\n");
+            return;
+        }
+
+
+        for (int i = 0; i < ORDER.getOrderedItems().size(); i++) {
+            Consumable item = ORDER.getOrderedItems().get(i);
+            System.out.printf("+ %-28s $%.2f%n",
+                    item.getDescription(), item.getPrice());
+
+            if (item instanceof Pizza) {
+                Pizza pizza = (Pizza) item;
+                String pizzaDetails = pizza.getDetails();
+                System.out.print(pizzaDetails);
+            }
+        }
+
+        System.out.printf("%nTOTAL: $%.2f%n%n", ORDER.getOrderTotal());
     }
 }

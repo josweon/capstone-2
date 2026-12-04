@@ -63,7 +63,7 @@ public class Pizza implements Consumable {
     }
 
     public <T extends Enum<T>> void addPremiumTopping(PremiumTopping<T> premiumTopping) {
-        if(!hasIncludedType(premiumTopping.getPremiumType())) {
+        if(!hasPremiumType(premiumTopping.getPremiumType())) {
             this.premiumToppings.add(premiumTopping);
         }
     }
