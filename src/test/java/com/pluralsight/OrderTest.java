@@ -49,8 +49,8 @@ class OrderTest {
 
         Pizza testPizza = new Pizza(CrustType.THICK, pieSize, false);
 
-        testPizza.addIncludedToppings(testSauce);
-        testPizza.addPremiumToppings(testCheese);
+        testPizza.addIncludedTopping(testSauce);
+        testPizza.addPremiumTopping(testCheese);
 
         GarlicKnot testKnot = new GarlicKnot();
         Drink testDrink = new Drink(DrinkFlavor.GINGER_ALE, Size.SMALL);
@@ -75,8 +75,8 @@ class OrderTest {
 
         Pizza testPizza = new Pizza(CrustType.THICK, pieSize, false);
 
-        testPizza.addIncludedToppings(testSauce);
-        testPizza.addPremiumToppings(testCheese);
+        testPizza.addIncludedTopping(testSauce);
+        testPizza.addPremiumTopping(testCheese);
 
         GarlicKnot testKnot = new GarlicKnot();
         Drink testDrink = new Drink(DrinkFlavor.GINGER_ALE, Size.SMALL);
