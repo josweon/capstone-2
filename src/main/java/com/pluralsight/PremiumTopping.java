@@ -11,6 +11,9 @@ public abstract class PremiumTopping <T extends Enum<T>> implements Consumable{
         this.size = size;
     }
 
+    public T getPremiumType(){
+        return premiumType;
+    }
     public boolean isExtra(){
         return this.extra;
     }

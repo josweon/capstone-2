@@ -7,7 +7,7 @@ public abstract class IncludedTopping<T extends Enum<T>> implements Consumable {
         this.regularType = regularType;
     }
 
-    public T getType() {
+    public T getIncludedType() {
         return regularType;
     }
 

@@ -7,8 +7,8 @@ public class Pizza implements Consumable {
     private static final double MEDIUM_PIE_PRICE = 12.00;
     private static final double LARGE_PIE_PRICE = 16.50;
 
-    private final ArrayList<IncludedTopping<?>> includedToppings = new ArrayList<>();
-    private final ArrayList<PremiumTopping<?>> premiumToppings = new ArrayList<>();
+    private ArrayList<IncludedTopping<?>> includedToppings = new ArrayList<>();
+    private ArrayList<PremiumTopping<?>> premiumToppings = new ArrayList<>();
     private final boolean isStuffCrust;
     private final CrustType crust;
     private final Size size;
@@ -19,75 +19,53 @@ public class Pizza implements Consumable {
         this.crust = crust;
     }
 
-    public boolean hasSauce(SauceType type) {
-        for (IncludedTopping<?> topping : includedToppings) {
-            if (topping instanceof Sauce) {
-                Sauce sauce = (Sauce) topping;
-                if (sauce.getType() == type) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public void addSauce(SauceType type) {
-        if (!hasSauce(type)) {
-            includedToppings.add(new Sauce(type));
-        }
-    }
-
-    public void removeSauce(SauceType type) {
-        for (int i = includedToppings.size() - 1; i >= 0; i--) {
-            IncludedTopping<?> topping = includedToppings.get(i);
-            if (topping instanceof Sauce) {
-                Sauce sauce = (Sauce) topping;
-                if (sauce.getType() == type) {
-                    includedToppings.remove(i);
-                }
-            }
-        }
-    }
-
-    public boolean hasRegularTopping(RegularType regType) {
-        for (IncludedTopping<?> topping : this.includedToppings) {
-            if (topping instanceof RegularTopping) {
-                RegularTopping regular = (RegularTopping) topping;
-                if (regular.getType() == regType) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
     // wrapper method to avoid adding duplicate toppings to pizza
-    public void addRegularTopping(RegularType regType) {
-        if (!hasRegularTopping(regType)) {
-            this.includedToppings.add(new RegularTopping(regType));
-        }
-    }
-
-    public void removeRegularTopping(RegularType type) {
+    public <T extends Enum<T>> void removeIncludedType(T incType) {
         int toppingCount = this.includedToppings.size();
-        for (int i = toppingCount - 1; i >= 0; i--) {
-            IncludedTopping<?> topping = includedToppings.get(i);
-
-            if (topping instanceof RegularTopping) {
-                RegularTopping regular = (RegularTopping) topping;
-                if (regular.getType() == type) {
-                    this.includedToppings.remove(i);
-                }
+        for(int i = toppingCount - 1; i >= 0; i--){
+            if(this.includedToppings.get(i).getIncludedType().equals(incType)){
+                this.includedToppings.remove(i);
             }
         }
     }
 
-    public void addIncludedToppings(IncludedTopping<?> topping) {
-        this.includedToppings.add(topping);
+    public <T extends Enum<T>> boolean hasIncludedType(T incType){
+        for (IncludedTopping<?> topping : this.includedToppings){
+            if(topping.getIncludedType().equals(incType)){
+                return true;
+            }
+        }
+        return false;
     }
 
-    public void addPremiumToppings(PremiumTopping<?> topping) {
-        this.premiumToppings.add(topping);
+    public <T extends Enum<T>> void addIncludedTopping(IncludedTopping<T> topping) {
+        if(!hasIncludedType(topping.getIncludedType())) {
+            this.includedToppings.add(topping);
+        }
+    }
+
+    public <T extends Enum<T>> void removePremiumType(T incType) {
+        int toppingCount = this.premiumToppings.size();
+        for(int i = toppingCount - 1; i >= 0; i--){
+            if(this.premiumToppings.get(i).getPremiumType().equals(incType)){
+                this.premiumToppings.remove(i);
+            }
+        }
+    }
+
+    public <T extends Enum<T>> boolean hasPremiumType(T preType){
+        for (PremiumTopping<?> topping : this.premiumToppings){
+            if(topping.getPremiumType().equals(preType)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public <T extends Enum<T>> void addPremiumTopping(PremiumTopping<T> premiumTopping) {
+        if(!hasIncludedType(premiumTopping.getPremiumType())) {
+            this.premiumToppings.add(premiumTopping);
+        }
     }
 
     public double getToppingsPrice() {
@@ -100,11 +78,14 @@ public class Pizza implements Consumable {
         return totalPrice;
     }
 
-    public String getSize() {
+    public Size getSize() {
+        return this.size;
+    }
+
+    public String getSizeString() {
         String pieSize = this.size.getPieSize();
         return pieSize;
     }
-
 
     @Override
     public String getDescription() {
