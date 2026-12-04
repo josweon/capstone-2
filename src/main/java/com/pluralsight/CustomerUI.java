@@ -66,7 +66,7 @@ public class CustomerUI {
                 default -> System.out.println("Invalid Option");
             }
         } while (!exit);
-        String exitMessage = "\n=* Joe's, In %scrust.%s WE %strust.%s *=".formatted(ORANGE, RESET, ORANGE, RESET);
+        String exitMessage = "\n=* Joe's Pizza, In %scrust.%s WE %strust.%s *=".formatted(ORANGE, RESET, ORANGE, RESET);
         System.out.println(exitMessage);
     }
 
