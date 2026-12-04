@@ -9,13 +9,8 @@ public class Drink implements Consumable {
         this.size = size;
     }
 
-    public String getFlavor() {
-        String flavorName = switch (this.flavor) {
-            case COKE -> "Coke";
-            case SPRITE -> "Sprite";
-            case GINGER_ALE -> "Ginger Ale";
-        };
-        return flavorName;
+    public DrinkFlavor getFlavor() {
+        return this.flavor;
     }
 
     public String getSize() {
@@ -29,7 +24,7 @@ public class Drink implements Consumable {
 
     @Override
     public String getDescription() {
-        String drinkDetails = String.format("%s (%s)", getFlavor(), getSize());
+        String drinkDetails = String.format("%s (%s)", this.getFlavor().toString(), getSize());
         return drinkDetails;
     }
 

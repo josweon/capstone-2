@@ -61,4 +61,11 @@ public class Order {
     public void cancelOrder() {
         this.orderedItems.clear();
     }
+
+    public void removeOrder() {
+        int lastestOrder = this.orderedItems.size() - 1;
+        if (!this.orderedItems.isEmpty()) {
+            this.orderedItems.remove(lastestOrder);
+        }
+    }
 }

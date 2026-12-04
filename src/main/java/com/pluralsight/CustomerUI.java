@@ -75,49 +75,102 @@ public class CustomerUI {
     }
 
     public static void addDrinkMenu() {
-        String drinkOptions = """
-                -----  flavors  |  small * medium * large
-                |D  |             
-                |R  |   SPRITE     $2.00 / $2.50 / $3.00
-                |I  |    
-                |N  |    COKE      $2.00 / $2.50 / $3.00
-                |K  |   
-                |S  |  GINGER ALE  $2.00 / $2.50 / $3.00
-                ----- 
-                """;
-        System.out.println(drinkOptions);
-        System.out.print("SELECT Flavor(1-3): ");
-        String flavorInput = promptText();
+        String drinkMenuString ="""
+        
+        order drink.
+        ####-----------------------------------###
+        ----    flavors.  |   price.  |  sizes.  |
+        |D | -------------| --------- | -------- |
+        |R |  Sprite      |   $2.00   |  Small   |
+        |I |              |           |          |
+        |N |  Coke        |   $2.50   |  Medium  |
+        |K |              |           |          |
+        ----  Ginger Ale  |   $3.00   |  Large   |
+        |----------------------------------------|
+        ###------------------------------------###""";
 
-        DrinkFlavor flavor = switch (flavorInput) {
-            case "1" -> DrinkFlavor.SPRITE;
-            case "2" -> DrinkFlavor.COKE;
-            case "3" -> DrinkFlavor.GINGER_ALE;
-            default -> null;
+        String[] keywordsToColor = {"flavors.", "price.", "sizes.", "order drink.",
+                "D ", "R ", "I ", "N ", "K "
         };
-        System.out.println("--" + flavor.name());
 
-        System.out.print("SELECT Size(S/M/L): ");
-        String sizeInput = promptText();
+        for (String keyword : keywordsToColor) {
+            drinkMenuString = drinkMenuString.replace(keyword, ORANGE + keyword + RESET);
+        }
 
-        Size size = switch (sizeInput) {
-            case "s" -> Size.SMALL;
-            case "m" -> Size.MEDIUM;
-            case "l" -> Size.LARGE;
-            default -> null;
-        };
-        System.out.println("--" + size.name());
+        System.out.println(drinkMenuString);
 
-        Drink drink = new Drink(flavor, size);
+
+        boolean validFlavor = false;
+        DrinkFlavor drinkFlavor = null;
+        do {
+            System.out.printf("""
+                    --CHOOSE%s flavor.%s
+                    (1) Sprite
+                    (2) Coke
+                    (3) Ginger Ale
+                    
+                    option:\s""", ORANGE, RESET);
+
+            String flavorInput = promptText();
+
+            DrinkFlavor flavor = switch (flavorInput){
+                case "1" -> DrinkFlavor.SPRITE;
+                case "2" -> DrinkFlavor.COKE;
+                case "3" -> DrinkFlavor.GINGER_ALE;
+                default -> null;
+            };
+
+            if (flavor != null) {
+                drinkFlavor = flavor;
+                System.out.printf("%n%s%s%n", PLUS, flavor);
+                validFlavor = true;
+            } else {
+                System.out.println("\nOption doesn't exist. ENTER 1-3");
+            }
+
+        } while(!validFlavor);
+
+        boolean validSize = false;
+        Size drinkSize = null;
+        do {
+            System.out.printf("""
+                    --CHOOSE%s size.%s
+                    (1) Small
+                    (2) Medium
+                    (3) Large
+                    
+                    option:\s""", ORANGE, RESET);
+
+            String sizeInput = promptText();
+
+            Size size = switch (sizeInput){
+                case "1" -> Size.SMALL;
+                case "2" -> Size.MEDIUM;
+                case "3" -> Size.LARGE;
+                default -> null;
+            };
+
+            if (size != null) {
+                drinkSize = size;
+                validSize = true;
+            } else {
+                System.out.println("\nOption doesn't exist. ENTER 1-3");
+            }
+
+        } while(!validSize);
+
+        Drink drink = new Drink(drinkFlavor, drinkSize);
         ORDER.addItem(drink);
 
-        System.out.println(drink.getDescription() + "-$" + drink.getPrice() + " added to cart");
+        System.out.printf("%s%s - %.2f added!%n%n",PLUS, drink.getDescription(), drink.getPrice());
     }
 
     public static void addPizzaMenu() {
         StringBuilder pieDetails = new StringBuilder();
         //@done: Add colored accents to headings
         String menu = """
+                
+                order pizza.
                 ####---------------------------------------------------------------------------------------------------###
                 ----     crust.    |    pie size.   |   sauces.  |    regular toppings.    |       premium toppings.     |
                 |P | ------------- | -------------- | ---------- | ----------------------- | --------------------------- |
@@ -136,7 +189,7 @@ public class CustomerUI {
                 |                                             EXTRA:    $0.30  $0.60  $0.90     $0.50   $1    $1.50      |
                 ###----------------------------------------------------------------------------------------------------###""";
 
-        String[] keywordsToColor = {"crust.", "pie size.",
+        String[] keywordsToColor = {"order pizza.", "crust.", "pie size.",
                 "sauces.", "regular toppings.",
                 "premium toppings.", "cheese.",
                 "meats.", "*FREE*", "PER", "P ", "I ", "Z ", "Z ", "A "};
@@ -164,7 +217,16 @@ public class CustomerUI {
         addMeatScreen(pizza);
         addSideScreen(pizza);
 
-        System.out.printf("%nPizza added!, %sCONFIRM%s at Checkout%n", GREEN, RESET);
+        System.out.println(pizza.getDescription());
+        System.out.println(pizza.getDetails());
+        System.out.printf("TOTAL: $%.2f%n", pizza.getPrice());
+
+        if (promptYesNo("Add this pizza to your order?")) {
+            System.out.printf("Pizza added! %sConfirm%s at checkout.%n%n", GREEN, RESET);
+        } else {
+            System.out.println("Pizza canceled; it wasn't added to your order.");
+            ORDER.removeOrder();
+        }
     }
 
     //region Prompters
@@ -409,7 +471,7 @@ public class CustomerUI {
 
             System.out.println("(0) Next ->\n");
             System.out.printf("""
-                    ENTER 1-6 to add(%s) or remove(%s)
+                    ENTER 1-5 to add(%s) or remove(%s)
                     option:\s""", PLUS, MINUS);
 
             String cheeseInput = promptText();
