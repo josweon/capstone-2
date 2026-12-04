@@ -1,5 +1,17 @@
-# 🍕 Joe's Pizza - Capstone 1
+# 🍕 Joe's Pizza - Capstone 2
 
+## Project Summary
+
+**Joe's Pizza** is a Java CLI point-of-sale(POS) application for creating pizza orders. 
+
+## Features
+- Customize pizzas with different;
+  - `sizes`
+  - `crusts`
+  - `sauces`
+  - `toppings`
+- Add `drinks` OR `garlic knots`
+- Review the order `total` and `check out`
 
 ## Class Diagram
 
